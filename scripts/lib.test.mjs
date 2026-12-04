@@ -1,6 +1,14 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { NEN_TANG_HOP_LE, validateData } from './lib.mjs'
+import {
+  CO_CHE_HOP_LE,
+  NEN_TANG_HOP_LE,
+  boQuaNgayCatalog,
+  boQuaNgayLlms,
+  renderLlmsTxt,
+  taoCatalog,
+  validateData,
+} from './lib.mjs'
 
 function muc(ghiDe = {}) {
   // Mặc định đủ ba nền tảng vì helper data() dưới đây đưa mục này vào
@@ -604,4 +612,188 @@ test('boQuaNgayChot: ngày nằm trong ghi chú KHÔNG được nuốt', () => {
   const a = '| X | 1 | 🔴 2013-11 | MIT | Ngừng từ 2013-11-05. |'
   const b = '| X | 1 | 🔴 2013-11 | MIT | Ngừng từ 2014-08-20. |'
   assert.notEqual(boQuaNgayChot(a), boQuaNgayChot(b))
+})
+
+
+// ---------------------------------------------------------------------------
+// co_che, fork_tu, nâng cấp README và xuất catalog.json / llms.txt
+// ---------------------------------------------------------------------------
+
+test('validateData: co_che hợp lệ, lạ, trùng, rỗng và cấm trên thư viện', () => {
+  assert.doesNotThrow(() =>
+    validateData(data([muc({ co_che: [...CO_CHE_HOP_LE] }), muc({ id: 'b', ten: 'B' })])))
+
+  assert.throws(
+    () => validateData(data([muc({ co_che: [] }), muc({ id: 'b', ten: 'B' })])),
+    /co_che phải là mảng không rỗng/,
+  )
+  assert.throws(
+    () => validateData(data([muc({ co_che: ['kwin'] }), muc({ id: 'b', ten: 'B' })])),
+    /co_che lạ "kwin"/,
+  )
+  assert.throws(
+    () => validateData(data([muc({ co_che: ['ibus', 'ibus'] }), muc({ id: 'b', ten: 'B' })])),
+    /co_che trùng "ibus"/,
+  )
+  assert.throws(
+    () => validateData({
+      muc: [
+        muc({ nhom: 'thu_vien', co_che: ['ibus'] }),
+        muc({ id: 'b', ten: 'B' }),
+        muc({ id: 'c', ten: 'C' }),
+      ],
+      chon_nhanh: { macos: ['b', 'c'], windows: ['b', 'c'], linux: ['b', 'c'] },
+    }),
+    /co_che chỉ dùng cho nhóm bo_go/,
+  )
+})
+
+test('validateData: fork_tu hợp lệ (kể cả khai trước gốc), rỗng, tự trỏ, không tồn tại', () => {
+  assert.doesNotThrow(() =>
+    validateData(data([muc({ fork_tu: 'b' }), muc({ id: 'b', ten: 'B' })])))
+
+  assert.throws(
+    () => validateData(data([muc({ fork_tu: '   ' }), muc({ id: 'b', ten: 'B' })])),
+    /fork_tu phải là chuỗi không rỗng/,
+  )
+  assert.throws(
+    () => validateData(data([muc({ fork_tu: 'a' }), muc({ id: 'b', ten: 'B' })])),
+    /fork_tu không được tự trỏ chính mình/,
+  )
+  assert.throws(
+    () => validateData(data([muc({ fork_tu: 'khong-co' }), muc({ id: 'b', ten: 'B' })])),
+    /fork_tu không tồn tại "khong-co"/,
+  )
+})
+
+test('renderReadme: có mục lục nhảy nhanh kèm số mục và link bot', () => {
+  const ds = [
+    mucDay({ id: 'a', ten: 'A', nen_tang: ['macos'] }),
+    mucDay({ id: 'b', ten: 'B', nen_tang: ['linux'] }),
+    mucDay({ id: 'c', ten: 'C', nen_tang: ['macos', 'windows'] }),
+    mucDay({ id: 'd', ten: 'D', nhom: 'thu_vien', nen_tang: ['linux'] }),
+  ]
+  const out = renderReadme({
+    muc: ds,
+    chon_nhanh: { macos: ['a', 'c'], windows: ['c', 'a'], linux: ['b', 'c'] },
+    bayGio: BAY_GIO,
+    trangWeb: 'https://vi.example/',
+  })
+  assert.ok(out.includes('https://vi.example/'))
+  assert.ok(out.includes('[catalog.json](data/catalog.json)'))
+  assert.ok(out.includes('[llms.txt](llms.txt)'))
+  assert.ok(out.includes('[macOS (1)](#macos)'))
+  assert.ok(out.includes('[Windows (0)](#windows)'))
+  assert.ok(out.includes('[Linux (1)](#linux)'))
+  assert.ok(out.includes('[Đa nền tảng (1)](#đa-nền-tảng)'))
+  assert.ok(out.includes('[Thư viện & engine (1)](#thư-viện--engine)'))
+})
+
+test('renderReadme: mục có cả trang_chu và repo hiện thêm link repo, không lặp ở mục khác', () => {
+  const ds = [
+    mucDay({ id: 'a', ten: 'A', repo: 'chu/a', trang_chu: 'https://a.example' }),
+    mucDay({ id: 'b', ten: 'B', repo: 'chu/b' }),
+    mucDay({ id: 'c', ten: 'C', repo: null, trang_chu: 'https://c.example', sao: null, giay_phep: null, pushed_at: null }),
+  ]
+  const out = renderReadme({
+    muc: ds,
+    chon_nhanh: { macos: ['a', 'b'], windows: ['a', 'b'], linux: ['a', 'b'] },
+    bayGio: BAY_GIO,
+  })
+  const phanBang = out.split('## Bộ gõ')[1]
+  assert.ok(phanBang.includes('[A](https://a.example) ([repo](https://github.com/chu/a))'))
+  assert.ok(phanBang.includes('[B](https://github.com/chu/b) |'))
+  assert.ok(!phanBang.includes('[B](https://github.com/chu/b) ([repo]'))
+  assert.ok(!phanBang.includes('[C](https://c.example) ([repo]'))
+})
+
+test('renderReadme: tách mục ngưng/lưu trữ vào <details> khi bảng có cả mục sống', () => {
+  const ds = [
+    mucDay({ id: 'song', ten: 'Song', nen_tang: ['linux'], pushed_at: truoc(1) }),
+    mucDay({ id: 'cu', ten: 'Cu', nen_tang: ['linux'], pushed_at: truoc(900) }),
+    mucDay({ id: 'luu', ten: 'Luu', nen_tang: ['linux'], archived: true, pushed_at: truoc(5) }),
+    mucDay({ id: 'chi-cu', ten: 'ChiCu', nen_tang: ['windows'], pushed_at: truoc(900) }),
+    mucDay({ id: 'b', ten: 'B', nen_tang: ['macos'] }),
+  ]
+  const out = renderReadme({
+    muc: ds,
+    chon_nhanh: { macos: ['b', 'song'], windows: ['chi-cu', 'song'], linux: ['song', 'cu'] },
+    bayGio: BAY_GIO,
+  })
+  const bangLinux = out.split('### Linux')[1].split('### Đa nền tảng')[0]
+  assert.ok(bangLinux.includes('<details>'))
+  assert.ok(bangLinux.includes('<summary>Đã ngưng / lưu trữ (2 mục — 🔴 hoặc 📦)</summary>'))
+  const truocDetails = bangLinux.split('<details>')[0]
+  const trongDetails = bangLinux.split('<details>')[1]
+  assert.ok(truocDetails.includes('Song'))
+  assert.ok(!truocDetails.includes('Cu'))
+  assert.ok(trongDetails.includes('Cu') && trongDetails.includes('Luu'))
+
+  const bangWin = out.split('### Windows')[1].split('### Linux')[0]
+  assert.ok(!bangWin.includes('<details>'), 'bảng toàn mục cũ thì không cần gói vào details')
+})
+
+test('taoCatalog: đầy đủ trường cho bot/web UI và đếm by_os gồm cả đa nền tảng', () => {
+  const ds = [
+    mucDay({
+      id: 'da', ten: 'Da', repo: 'chu/da', trang_chu: 'https://da.example',
+      nen_tang: ['macos', 'windows'], co_che: ['imkit', 'tsf'], sao: 100, giay_phep: 'NOASSERTION',
+    }),
+    mucDay({
+      id: 'cu', ten: 'Cu', repo: 'chu/cu', nen_tang: ['linux'],
+      co_che: ['fcitx5'], fork_tu: 'da', archived: true, sao: 20,
+    }),
+    mucDay({
+      id: 'lib', ten: 'Lib', repo: 'chu/lib', nhom: 'thu_vien',
+      nen_tang: ['macos', 'windows', 'linux'], sao: 50,
+    }),
+  ]
+  const cat = taoCatalog({
+    muc: ds,
+    chon_nhanh: { macos: ['da', 'cu'], windows: ['da', 'cu'], linux: ['da', 'cu'] },
+    bayGio: BAY_GIO,
+    trangWeb: 'https://vi.example/',
+  })
+  assert.equal(cat.schema_version, 1)
+  assert.equal(cat.generated_date, '2026-08-09')
+  assert.equal(cat.site_url, 'https://vi.example/')
+  assert.deepEqual(cat.counts, {
+    total: 3, bo_go: 2, thu_vien: 1, active: 2, inactive_or_archived: 1,
+    by_os: { macos: 1, windows: 1, linux: 1 },
+  })
+  assert.equal(cat.items[0].id, 'da')
+  assert.equal(cat.items[0].license, 'other')
+  assert.deepEqual(cat.items[0].mechanisms, ['imkit', 'tsf'])
+  assert.equal(cat.items[0].github_url, 'https://github.com/chu/da')
+  assert.equal(cat.items[0].homepage, 'https://da.example')
+  assert.equal(cat.items[2].fork_of, 'da')
+  assert.equal(cat.items[2].status, 'archived')
+})
+
+test('renderLlmsTxt & boQuaNgayCatalog / boQuaNgayLlms hoạt động chuẩn', () => {
+  const ds = [
+    mucDay({ id: 'a', ten: 'A', nen_tang: ['macos'], co_che: ['hook'], sao: 12 }),
+    mucDay({ id: 'b', ten: 'B', nen_tang: ['linux'], archived: true, sao: 3 }),
+  ]
+  const llms = renderLlmsTxt({
+    muc: ds,
+    chon_nhanh: { macos: ['a', 'b'], windows: ['a', 'b'], linux: ['a', 'b'] },
+    bayGio: BAY_GIO,
+    trangWeb: 'https://vi.example/',
+  })
+  assert.ok(llms.includes('Updated: 2026-08-09'))
+  assert.ok(llms.includes('## Quick Picks'))
+  assert.ok(llms.includes('## Active & Maintained Desktop IMEs (1)'))
+  assert.ok(llms.includes('## Inactive / Archived Desktop IMEs (1)'))
+  assert.ok(llms.includes('A [id:a]'))
+  assert.ok(!llms.includes('undefined') && !llms.includes('NaN'))
+
+  assert.equal(
+    boQuaNgayCatalog('{\n  "generated_date": "2026-08-09",\n  "x": 1\n}'),
+    boQuaNgayCatalog('{\n  "generated_date": "2026-12-04",\n  "x": 1\n}'),
+  )
+  assert.equal(
+    boQuaNgayLlms('# Title\nUpdated: 2026-08-09\nBody'),
+    boQuaNgayLlms('# Title\nUpdated: 2026-12-04\nBody'),
+  )
 })

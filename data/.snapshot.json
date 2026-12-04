@@ -10,6 +10,10 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "hook",
+        "fcitx5"
+      ],
       "ghi_chu": "Lõi Rust, tối ưu <10ms độ trễ, nhớ chế độ theo app; bản Linux hiện ở dạng beta.",
       "sao": 787,
       "giay_phep": "BSD-3-Clause",
@@ -25,6 +29,10 @@
         "macos"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "hook",
+        "imkit"
+      ],
       "ghi_chu": "Bộ gõ macOS viết Swift, nhiều tính năng: macro, từ điển, dịch nhanh 30+ ngôn ngữ.",
       "sao": 556,
       "giay_phep": "MIT",
@@ -41,6 +49,9 @@
         "macos"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "hook"
+      ],
       "ghi_chu": "Bộ gõ macOS 14+ viết SwiftUI, xử lý cục bộ, bắt phím CGEventTap, tự cập nhật Sparkle.",
       "sao": 176,
       "giay_phep": "AGPL-3.0",
@@ -56,6 +67,9 @@
         "macos"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "hook"
+      ],
       "ghi_chu": "Bộ gõ macOS viết Rust, tối giản, không có tính năng nào ngoài gõ tiếng Việt.",
       "sao": 280,
       "giay_phep": "BSD-3-Clause",
@@ -71,10 +85,13 @@
         "macos"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "hook"
+      ],
       "ghi_chu": "App macOS chính chủ của uvie-rs (cũ: UVieKey); nhấn Fn đổi Anh/Việt, có bản Win/Linux.",
       "sao": 21,
       "giay_phep": null,
-      "pushed_at": "2026-12-04T07:19:10Z",
+      "pushed_at": "2026-12-04T10:17:12Z",
       "archived": false,
       "loi_truy_cap": false
     },
@@ -87,6 +104,9 @@
         "macos"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "hook"
+      ],
       "ghi_chu": "Bộ gõ macOS tối giản nhất, chỉ chạy được từ macOS 14 Sonoma trở lên.",
       "sao": 18,
       "giay_phep": "GPL-3.0",
@@ -102,6 +122,9 @@
         "windows"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "hook"
+      ],
       "ghi_chu": "Bộ gõ Windows nguồn mở, build có ký số qua SignPath, cập nhật rất đều.",
       "sao": 182,
       "giay_phep": "GPL-3.0",
@@ -117,6 +140,9 @@
         "windows"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "tsf"
+      ],
       "ghi_chu": "Bộ gõ Windows nguồn mở có xác thực build (provenance), đã lưu trữ từ 2026-07.",
       "sao": 53,
       "giay_phep": "GPL-3.0",
@@ -134,6 +160,9 @@
         "macos"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "hook"
+      ],
       "ghi_chu": "Không có mã nguồn công khai — repo chính chủ chỉ chứa trang web và updater.",
       "sao": null,
       "giay_phep": null,
@@ -151,6 +180,9 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "hook"
+      ],
       "ghi_chu": "Portable, không cần cài; bản mac/Linux có từ v1.0.8 nhưng còn thử nghiệm.",
       "sao": 10,
       "giay_phep": null,
@@ -166,6 +198,9 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "ibus"
+      ],
       "ghi_chu": "Bộ gõ IBus nhiều sao nhất Linux, nhưng tác giả tự nhận dự án đã đình trệ.",
       "sao": 1515,
       "giay_phep": "GPL-3.0",
@@ -182,6 +217,12 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "fcitx5",
+        "uinput",
+        "wayland"
+      ],
+      "fork_tu": "vmk",
       "ghi_chu": "Fork từ VMK, gõ không để lại gạch chân preedit, hiện là bản Fcitx5 sống nhất.",
       "sao": 577,
       "giay_phep": "GPL-3.0",
@@ -197,6 +238,10 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "ibus"
+      ],
+      "fork_tu": "unikey",
       "ghi_chu": "Nhân Unikey chạy trên IBus, có trước fcitx5-unikey; README báo đã ngừng hỗ trợ.",
       "sao": 147,
       "giay_phep": "GPL-3.0",
@@ -212,6 +257,10 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "fcitx5"
+      ],
+      "fork_tu": "unikey",
       "giay_phep_ghi_tay": "GPL-2.0-or-later",
       "ghi_chu": "Nhân Unikey cho Fcitx5; README ibus-bamboo khuyên chuyển sang nếu chạy Wayland.",
       "sao": 134,
@@ -228,6 +277,10 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "fcitx5"
+      ],
+      "fork_tu": "fcitx5-bamboo",
       "ghi_chu": "Dựng trên fcitx5-bamboo, thêm cơ chế không gạch chân kiểu UniKey; alpha, tạm dừng.",
       "sao": 103,
       "giay_phep": "GPL-3.0",
@@ -243,6 +296,10 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "uinput",
+        "wayland"
+      ],
       "ghi_chu": "Gõ Linux qua uinput trực tiếp, không qua khung IBus/Fcitx, còn thử nghiệm.",
       "sao": 62,
       "giay_phep": "MIT",
@@ -258,6 +315,9 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "ibus"
+      ],
       "ghi_chu": "Bộ gõ IBus của engine BoGo, ngưng 2017; cần Qt4 nên không cài được nữa.",
       "sao": 92,
       "giay_phep": "GPL-3.0",
@@ -273,6 +333,9 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "ibus"
+      ],
       "ghi_chu": "Kiểu gõ Teni gộp Telex và VNI làm một, chỉ bảng mã Unicode, lưu trữ từ 2020.",
       "sao": 10,
       "giay_phep": "GPL-3.0",
@@ -288,6 +351,9 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "x11"
+      ],
       "ghi_chu": "Bộ gõ X-Window cũ, ngừng phát triển từ 2015, giữ lại vì giá trị lịch sử.",
       "sao": 5,
       "giay_phep": "NOASSERTION",
@@ -305,6 +371,9 @@
         "windows"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "hook"
+      ],
       "ghi_chu": "Phổ biến nhất trên macOS, dùng kỹ thuật Backspace; bản cuối 2.0.5 từ 2022.",
       "sao": 982,
       "giay_phep": "GPL-3.0",
@@ -323,6 +392,12 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "imkit",
+        "hook",
+        "fcitx5",
+        "ibus"
+      ],
       "ghi_chu": "Viết Rust, đóng gói sẵn cho cả Fcitx5, IBus, deb/rpm/nixos.",
       "sao": 104,
       "giay_phep": "GPL-3.0",
@@ -341,6 +416,10 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "fcitx5",
+        "ibus"
+      ],
       "ghi_chu": "Dùng chung một lõi cho mọi nền tảng, có cả bàn phím iOS/Android riêng.",
       "sao": 59,
       "giay_phep": "MIT",
@@ -357,6 +436,9 @@
         "windows"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "hook"
+      ],
       "ghi_chu": "Engine lõi nguồn mở GPL tải ở unikey.org/source.html, không có repo GitHub.",
       "sao": null,
       "giay_phep": null,
@@ -375,6 +457,9 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "hook"
+      ],
       "ghi_chu": "Có kiểm tra chính tả và gợi ý từ ghép; không có mã nguồn công khai.",
       "sao": null,
       "giay_phep": null,
@@ -406,6 +491,9 @@
         "macos"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "hook"
+      ],
       "giay_phep_ghi_tay": "MIT",
       "ghi_chu": "Lõi Rust, giao diện Swift; chống dính/nháy chữ bằng Accessibility API theo từng app.",
       "sao": 6,
@@ -425,6 +513,12 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "imkit",
+        "tsf",
+        "ibus",
+        "fcitx5"
+      ],
       "ghi_chu": "IME native (IMKit/Windows/Linux) không gạch chân, giữ từ tiếng Anh, có app mobile.",
       "sao": 109,
       "giay_phep": "MIT",
@@ -455,6 +549,10 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "ibus",
+        "fcitx5"
+      ],
       "ghi_chu": "Viết Rust, chạy cả IBus lẫn Fcitx5, kèm CLI chuyển chữ dùng thẳng trong terminal.",
       "sao": 6,
       "giay_phep": "MIT",
@@ -470,6 +568,9 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "wayland"
+      ],
       "giay_phep_ghi_tay": "GPL-3.0-only",
       "ghi_chu": "AppImage cho Wayland niri/Hyprland/Sway, dùng thuật toán NFD/C thay bảng tra vowel.",
       "sao": 8,
@@ -487,6 +588,9 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "fcitx5"
+      ],
       "ghi_chu": "Lõi Rust thuần + addon C++ cho Fcitx5, gõ không gạch chân; repo chưa có giấy phép.",
       "sao": 7,
       "giay_phep": null,
@@ -502,6 +606,9 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "fcitx4"
+      ],
       "giay_phep_ghi_tay": "GPL-3.0-or-later",
       "ghi_chu": "Cầu nối engine BoGo sang Fcitx, viết Python 2; ngừng phát triển từ 2017.",
       "sao": 12,
@@ -521,6 +628,11 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "hook",
+        "ibus"
+      ],
+      "fork_tu": "openkey",
       "ghi_chu": "Fork từ OpenKey, tự chuyển Anh–Việt theo ngữ cảnh, bảo vệ từ khoá lập trình.",
       "sao": 308,
       "giay_phep": "GPL-3.0",
@@ -537,6 +649,10 @@
         "windows"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "uinput",
+        "hook"
+      ],
       "ghi_chu": "Lõi Bamboo + Qt 6; Linux chạy daemon độc lập kèm XKB, có thêm bản Windows.",
       "sao": 99,
       "giay_phep": "GPL-3.0",
@@ -555,6 +671,12 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "imkit",
+        "tsf",
+        "ibus",
+        "fcitx5"
+      ],
       "ghi_chu": "IME native (IMKit, TSF, IBus/Fcitx5) dùng Swift và C++20, hỗ trợ gõ song ngữ.",
       "sao": 31,
       "giay_phep": "GPL-3.0",
@@ -573,6 +695,12 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "imkit",
+        "tsf",
+        "ibus",
+        "fcitx5"
+      ],
       "ghi_chu": "Lõi C thuần cho IMKit, TSF và IBus/Fcitx5; có từ điển offline (khác GoTiengViet).",
       "sao": 13,
       "giay_phep": "MIT",
@@ -590,6 +718,9 @@
         "windows"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "hook"
+      ],
       "ghi_chu": "Lõi C++17 viết mới với từ điển 3.759 âm tiết; mã nguồn công khai, giấy phép đóng.",
       "sao": 12,
       "giay_phep": "NOASSERTION",
@@ -607,11 +738,17 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "imkit",
+        "tsf",
+        "ibus",
+        "fcitx5"
+      ],
       "giay_phep_ghi_tay": "GPL-3.0-or-later",
       "ghi_chu": "Lõi Rust cho TSF, IMKit và IBus/Fcitx5; kèm dự đoán cụm từ, soát ngữ pháp offline.",
       "sao": 11,
       "giay_phep": "GPL-3.0-or-later",
-      "pushed_at": "2026-12-04T09:14:26Z",
+      "pushed_at": "2026-12-04T10:12:03Z",
       "archived": false,
       "loi_truy_cap": false
     },
@@ -625,6 +762,13 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "imkit",
+        "ibus",
+        "fcitx5",
+        "hook"
+      ],
+      "fork_tu": "unikey",
       "ghi_chu": "Port lõi UniKey sang Go/Swift/Kotlin (IMKit, Fcitx5/IBus, portable); chưa có LICENSE.",
       "sao": 11,
       "giay_phep": null,
@@ -642,6 +786,11 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "tsf",
+        "fcitx5",
+        "imkit"
+      ],
       "giay_phep_ghi_tay": "MIT",
       "ghi_chu": "Viết F# và .NET 10 NativeAOT (TSF, Fcitx5, macOS), có gói Flatpak cho Steam Deck.",
       "sao": 10,
@@ -660,6 +809,13 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "tsf",
+        "imkit",
+        "ibus",
+        "fcitx5",
+        "wayland"
+      ],
       "ghi_chu": "Viết Rust (TSF, IMKit, IBus/Fcitx5/Wayland); gõ thêm Chữ Nôm và chữ dân tộc.",
       "sao": 5,
       "giay_phep": "GPL-3.0",
@@ -677,6 +833,10 @@
         "windows"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "tsf",
+        "imkit"
+      ],
       "ghi_chu": "Chung lõi C++20 cho Windows (TSF) và macOS (IMKit), không gạch chân, có gõ tắt.",
       "sao": 3,
       "giay_phep": "MIT",
@@ -693,10 +853,16 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "fcitx5",
+        "ibus",
+        "wayland"
+      ],
+      "fork_tu": "fcitx5-lotus",
       "ghi_chu": "Fork từ fcitx5-lotus (cũ: LotusVibe), bỏ uinput server, có thêm bản IBus/Wayland.",
       "sao": 104,
       "giay_phep": "GPL-3.0",
-      "pushed_at": "2026-12-04T09:09:28Z",
+      "pushed_at": "2026-12-04T10:13:05Z",
       "archived": false,
       "loi_truy_cap": false
     },
@@ -708,6 +874,9 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "fcitx5"
+      ],
       "giay_phep_ghi_tay": "LGPL-2.1-or-later",
       "ghi_chu": "Addon Fcitx5 chính chủ dùng lõi bamboo-core (Go); là thượng nguồn của VMK.",
       "sao": 77,
@@ -724,6 +893,10 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "fcitx4"
+      ],
+      "fork_tu": "unikey",
       "ghi_chu": "Bản Fcitx 4 tiền nhiệm của fcitx5-unikey, lưu trữ từ 2023 khi Fcitx 4 dừng hỗ trợ.",
       "sao": 53,
       "giay_phep": "GPL-3.0",
@@ -739,6 +912,11 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "fcitx5",
+        "uinput",
+        "wayland"
+      ],
       "ghi_chu": "Lõi Rust (skey-engine) + Fcitx5/Qt6, tự chọn 5 chế độ xuất (uinput, libei, preedit).",
       "sao": 30,
       "giay_phep": "GPL-3.0",
@@ -754,10 +932,14 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "fcitx5",
+        "uinput"
+      ],
       "ghi_chu": "Addon Fcitx5 lõi Bamboo tối ưu Wayland, tự chọn chế độ gõ không gạch chân theo app.",
       "sao": 21,
       "giay_phep": "MIT",
-      "pushed_at": "2026-12-02T07:31:40Z",
+      "pushed_at": "2026-12-04T10:28:42Z",
       "archived": false,
       "loi_truy_cap": false
     },
@@ -770,6 +952,9 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "fcitx5"
+      ],
       "ghi_chu": "Engine C++ thuần + addon Fcitx5 cho Linux, hỗ trợ Telex/VNI, đóng gói deb và rpm.",
       "sao": 8,
       "giay_phep": "MIT",
@@ -785,6 +970,11 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "uinput",
+        "wayland",
+        "x11"
+      ],
       "ghi_chu": "Gõ trực tiếp qua evdev/uinput + XKB 8-level dùng lõi Bamboo, không cần IBus/Fcitx.",
       "sao": 7,
       "giay_phep": "GPL-3.0",
@@ -800,6 +990,9 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "fcitx5"
+      ],
       "ghi_chu": "Addon Fcitx5 dùng lõi Rust bamboo-core, tối ưu chống nuốt/lặp chữ trên Web/Electron.",
       "sao": 6,
       "giay_phep": "GPL-3.0",
@@ -816,6 +1009,11 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "ibus",
+        "fcitx5"
+      ],
+      "fork_tu": "ibus-bamboo",
       "ghi_chu": "Kế thừa ibus-bamboo/ibus-lotus, chạy cả IBus lẫn Fcitx5, vá lỗi lặp từ Electron.",
       "sao": 4,
       "giay_phep": "GPL-3.0",
@@ -831,6 +1029,9 @@
         "linux"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "ibus"
+      ],
       "ghi_chu": "Bộ gõ IBus cho Ubuntu/GNOME viết Rust kèm giao diện GTK4, giữ nguyên từ tiếng Anh.",
       "sao": 4,
       "giay_phep": "MIT",
@@ -846,6 +1047,10 @@
         "macos"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "hook"
+      ],
+      "fork_tu": "openkey",
       "ghi_chu": "Dựng lại giao diện SwiftUI từ lõi OpenKey cho macOS 14–26, tự hồi phục event tap.",
       "sao": 50,
       "giay_phep": "GPL-3.0",
@@ -861,6 +1066,10 @@
         "macos"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "hook"
+      ],
+      "fork_tu": "openkey",
       "ghi_chu": "Lõi OpenKey + giao diện SwiftUI cho macOS, tự nhận từ tiếng Anh và sửa lỗi Spotlight.",
       "sao": 16,
       "giay_phep": "GPL-3.0",
@@ -877,6 +1086,9 @@
         "macos"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "hook"
+      ],
       "ghi_chu": "Viết thuần Swift cho macOS, gõ xen Việt–Anh, gạch chân soát lỗi và trợ lý câu AI.",
       "sao": 7,
       "giay_phep": "GPL-3.0",
@@ -893,6 +1105,9 @@
         "macos"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "hook"
+      ],
       "ghi_chu": "Bộ gõ macOS kiểu UniKey: lõi Rust + vỏ Swift (CGEventTap), tự nhớ chế độ theo app.",
       "sao": 4,
       "giay_phep": "MIT",
@@ -908,6 +1123,9 @@
         "macos"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "hook"
+      ],
       "ghi_chu": "Bộ gõ macOS siêu nhẹ (~228KB) viết Rust, chống hỏng dấu thanh URL, có gõ tắt.",
       "sao": 4,
       "giay_phep": "MIT",
@@ -924,6 +1142,9 @@
         "macos"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "hook"
+      ],
       "ghi_chu": "Bộ gõ macOS viết Swift siêu nhẹ (~2,6MB), kiểm thử hơn 293 nghìn trường hợp Telex/VNI.",
       "sao": 3,
       "giay_phep": "MIT",
@@ -939,6 +1160,10 @@
         "macos"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "hook"
+      ],
+      "fork_tu": "vikey",
       "ghi_chu": "Fork từ Vikey cho macOS 26+ Apple Silicon, giữ chế độ V cố định và vá lỗi Spotlight.",
       "sao": 3,
       "giay_phep": "GPL-3.0",
@@ -954,6 +1179,10 @@
         "windows"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "hook"
+      ],
+      "fork_tu": "gonhanh",
       "ghi_chu": "Fork từ Gõ Nhanh cho Windows, bản portable ~11MB viết Rust, không cần cài đặt.",
       "sao": 26,
       "giay_phep": "BSD-3-Clause",
@@ -970,11 +1199,14 @@
         "windows"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "hook"
+      ],
       "giay_phep_ghi_tay": "PolyForm-Noncommercial-1.0.0",
       "ghi_chu": "Viết Rust cho Windows, hỗ trợ gõ không dấu gợi ý AI cục bộ và chế độ game; alpha.",
-      "sao": 15,
+      "sao": 16,
       "giay_phep": "PolyForm-Noncommercial-1.0.0",
-      "pushed_at": "2026-12-04T08:24:02Z",
+      "pushed_at": "2026-12-04T10:10:17Z",
       "archived": false,
       "loi_truy_cap": false
     },
@@ -986,6 +1218,9 @@
         "windows"
       ],
       "nhom": "bo_go",
+      "co_che": [
+        "tsf"
+      ],
       "ghi_chu": "IME TSF native cho Windows 10/11, gõ song ngữ Việt–Anh (giữ URL/code), gõ tắt động.",
       "sao": 11,
       "giay_phep": "MIT",
@@ -1103,6 +1338,7 @@
         "windows"
       ],
       "nhom": "thu_vien",
+      "fork_tu": "bamboo-core",
       "ghi_chu": "Bản port sang Rust của bamboo-core (trên crates.io), dùng trong fcitx5-lilypad.",
       "sao": 10,
       "giay_phep": "MIT",

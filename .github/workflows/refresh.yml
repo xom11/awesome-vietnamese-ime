@@ -81,10 +81,10 @@ jobs:
         run: |
           set -euo pipefail
 
-          # Chỉ soi đúng hai file job này được phép commit. `git status` trần sẽ
+          # Chỉ soi đúng bốn file job này được phép commit. `git status` trần sẽ
           # thấy bẩn vì bất cứ thứ gì khác rơi vào cây làm việc, rồi `git commit`
           # không có gì để commit và job đỏ vô cớ.
-          co_thay_doi() { [ -n "$(git status --porcelain -- README.md data/.snapshot.json)" ]; }
+          co_thay_doi() { [ -n "$(git status --porcelain -- README.md data/.snapshot.json data/catalog.json llms.txt)" ]; }
 
           if ! co_thay_doi; then
             echo "Số liệu không đổi, không commit."
@@ -100,11 +100,11 @@ jobs:
           # cả nhánh đó vào main.
           nhanh='${{ github.ref_name }}'
 
-          git add README.md data/.snapshot.json
+          git add README.md data/.snapshot.json data/catalog.json llms.txt
           git commit -m "chore: cập nhật số liệu $(date -u +%Y-%m-%d)"
 
           # checkout ghim sha của sự kiện, nên nhánh nhúc nhích trong lúc job
-          # chạy là push bị từ chối. README/snapshot là hàm thuần của dữ liệu
+          # chạy là push bị từ chối. README/snapshot/catalog/llms là hàm thuần của dữ liệu
           # nên không có gì để merge: dựng lại trên đỉnh mới rồi đẩy tiếp.
           for lan in 1 2; do
             if git push "$remote" "HEAD:$nhanh"; then
@@ -118,7 +118,7 @@ jobs:
               echo "Sau khi đồng bộ thì không còn gì để commit."
               exit 0
             fi
-            git add README.md data/.snapshot.json
+            git add README.md data/.snapshot.json data/catalog.json llms.txt
             git commit -m "chore: cập nhật số liệu $(date -u +%Y-%m-%d)"
           done
 

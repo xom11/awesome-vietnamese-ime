@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://xom11.github.io/awesome-vietnamese-ime/ime.schema.json",
+  "title": "Awesome Vietnamese IME data schema",
+  "description": "Lược đồ JSON cho file nguồn data/ime.json của danh sách bộ gõ tiếng Việt trên máy tính bàn (Awesome Vietnamese IME).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["muc", "chon_nhanh"],
+  "properties": {
+    "muc": {
+      "type": "array",
+      "description": "Danh sách tất cả bộ gõ (nhom: bo_go) và thư viện/engine (nhom: thu_vien).",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "ten", "repo", "nen_tang", "nhom", "ghi_chu"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "description": "Định danh kebab-case duy nhất toàn file (unique kebab-case identifier)."
+          },
+          "ten": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Tên hiển thị chính thức theo cách viết của tác giả."
+          },
+          "repo": {
+            "type": ["string", "null"],
+            "pattern": "^[^/\\s]+/[^/\\s]+$",
+            "description": "Repo GitHub chính chủ dạng owner/name chứa mã nguồn bộ gõ, hoặc null nếu không có."
+          },
+          "trang_chu": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://\\S+$",
+            "description": "URL trang chủ http(s) tuỳ chọn (bắt buộc khi repo là null)."
+          },
+          "nen_tang": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": ["macos", "windows", "linux"]
+            },
+            "description": "Các hệ điều hành máy tính bàn được hỗ trợ."
+          },
+          "nhom": {
+            "type": "string",
+            "enum": ["bo_go", "thu_vien"],
+            "description": "Phân loại mục: bộ gõ cho người dùng cuối (bo_go) hoặc thư viện/engine (thu_vien)."
+          },
+          "co_che": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": ["fcitx5", "ibus", "wayland", "uinput", "imkit", "tsf", "hook", "fcitx4", "x11"]
+            },
+            "description": "Cơ chế tích hợp hệ thống (chỉ dùng cho nhom = bo_go): Fcitx5, IBus, Wayland protocol, uinput/evdev, macOS IMKit, Windows TSF, global keyboard hook / CGEventTap, Fcitx 4, X11."
+          },
+          "fork_tu": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "description": "id của mục gốc trong cùng file nếu dự án này fork hoặc kế thừa trực tiếp từ đó."
+          },
+          "giay_phep_ghi_tay": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Giấy phép SPDX ghi tay khi GitHub API trả null/NOASSERTION hoặc chỉ đọc được một nửa dual-license."
+          },
+          "ghi_chu": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 90,
+            "description": "Một câu tiếng Việt ngắn gọn (tối đa 90 ký tự) nêu điểm khác biệt chính."
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": { "repo": { "type": "null" } },
+              "required": ["repo"]
+            },
+            "then": {
+              "required": ["trang_chu"]
+            }
+          },
+          {
+            "if": {
+              "properties": { "nhom": { "const": "thu_vien" } },
+              "required": ["nhom"]
+            },
+            "then": {
+              "not": { "required": ["co_che"] }
+            }
+          }
+        ]
+      }
+    },
+    "chon_nhanh": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["macos", "windows", "linux"],
+      "description": "2–3 id bộ gõ gợi ý cho mỗi hệ điều hành trong bảng Chọn nhanh.",
+      "properties": {
+        "macos": { "$ref": "#/$defs/goi_y_os" },
+        "windows": { "$ref": "#/$defs/goi_y_os" },
+        "linux": { "$ref": "#/$defs/goi_y_os" }
+      }
+    }
+  },
+  "$defs": {
+    "goi_y_os": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      }
+    }
+  }
+}

@@ -4,17 +4,22 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
   RE_NGAY_CHOT,
+  boQuaNgayCatalog,
   boQuaNgayChot,
+  boQuaNgayLlms,
   chonGiayPhep,
   lechGiayPhep,
   mocRender,
   phanLoaiLoi,
+  renderLlmsTxt,
   renderReadme,
+  taoCatalog,
   validateData,
   vuotNguong,
 } from './lib.mjs'
 
 const GOC = join(dirname(fileURLToPath(import.meta.url)), '..')
+const TRANG_WEB = 'https://xom11.github.io/awesome-vietnamese-ime/'
 const TOKEN = process.env.GITHUB_TOKEN
 const SO_LAN_THU = 3
 const CHO_GIUA_HAI_LAN = 2000
@@ -70,21 +75,27 @@ async function inCanhBao() {
   console.warn(noiDung)
 }
 
-// Chế độ kiểm: không mạng, không token, không ghi gì. Dựng lại README từ số
-// liệu đã chốt trong data/.snapshot.json rồi so với README trong cây làm việc —
-// bắt đúng ca "ai đó sửa README bằng tay", thứ mà cron chỉ dọn được sau một
-// tuần. Cũng là lệnh người đóng góp chạy được ngay, không cần GITHUB_TOKEN.
+function chuanHoa(s, boQuaNgay) {
+  return boQuaNgay(s.replace(/\r\n/g, '\n'))
+}
+
+// Chế độ kiểm: không mạng, không token, không ghi gì. Dựng lại các file sinh
+// từ số liệu đã chốt trong data/.snapshot.json rồi so với cây làm việc —
+// bắt đúng ca "ai đó sửa README / catalog / llms.txt bằng tay", thứ mà cron
+// chỉ dọn được sau một tuần. Cũng là lệnh người đóng góp chạy được ngay.
 async function kiem() {
   const data = JSON.parse(await readFile(join(GOC, 'data/ime.json'), 'utf8'))
   validateData(data)
 
   const snapshot = JSON.parse(await readFile(join(GOC, 'data/.snapshot.json'), 'utf8'))
   const readmeCu = await readFile(join(GOC, 'README.md'), 'utf8')
+  const catalogCu = await readFile(join(GOC, 'data/catalog.json'), 'utf8').catch(() => null)
+  const llmsCu = await readFile(join(GOC, 'llms.txt'), 'utf8').catch(() => null)
 
   const idMoi = data.muc.filter(m => !snapshot.muc.some(s => s.id === m.id)).map(m => m.id)
   if (idMoi.length) {
     console.log(
-      `Có mục chưa có số liệu trong snapshot (${idMoi.join(', ')}) — bỏ qua so sánh README. ` +
+      `Có mục chưa có số liệu trong snapshot (${idMoi.join(', ')}) — bỏ qua so sánh file sinh. ` +
         'Chạy `GITHUB_TOKEN=$(gh auth token) node scripts/build.mjs` để sinh lại.',
     )
     return
@@ -104,23 +115,37 @@ async function kiem() {
         'chạy `GITHUB_TOKEN=$(gh auth token) node scripts/build.mjs` rồi commit lại.',
     )
 
-  // Render HOÀN TOÀN từ snapshot, kể cả chon_nhanh: câu hỏi ở đây là "README có
-  // đúng là bản render của số liệu đã chốt không", không phải "ime.json đã đổi
-  // gì". Lấy chon_nhanh từ ime.json thì một PR chỉ sửa gợi ý sẽ đỏ giả, trong
-  // khi CONTRIBUTING vừa hứa PR không phải chạy build thật.
-  const readmeMoi = renderReadme({
+  // Render HOÀN TOÀN từ snapshot, kể cả chon_nhanh: câu hỏi ở đây là "các file
+  // sinh có đúng là bản render của số liệu đã chốt không", không phải "ime.json
+  // đã đổi gì". Lấy chon_nhanh từ ime.json thì một PR chỉ sửa gợi ý sẽ đỏ giả,
+  // trong khi CONTRIBUTING vừa hứa PR không phải chạy build thật.
+  const bayGio = mocRender(Date.parse(`${moc[1]}T00:00:00Z`))
+  const dauVao = {
     muc: snapshot.muc,
     chon_nhanh: snapshot.chon_nhanh,
-    bayGio: mocRender(Date.parse(`${moc[1]}T00:00:00Z`)),
-  })
-  const chuanHoa = s => boQuaNgayChot(s.replace(/\r\n/g, '\n'))
-  if (chuanHoa(readmeCu) !== chuanHoa(readmeMoi))
+    bayGio,
+    trangWeb: TRANG_WEB,
+  }
+
+  const readmeMoi = renderReadme(dauVao)
+  const catalogMoi = JSON.stringify(taoCatalog(dauVao), null, 2) + '\n'
+  const llmsMoi = renderLlmsTxt(dauVao)
+
+  const lech = []
+  if (chuanHoa(readmeCu, boQuaNgayChot) !== chuanHoa(readmeMoi, boQuaNgayChot))
+    lech.push('README.md')
+  if (catalogCu === null || chuanHoa(catalogCu, boQuaNgayCatalog) !== chuanHoa(catalogMoi, boQuaNgayCatalog))
+    lech.push('data/catalog.json')
+  if (llmsCu === null || chuanHoa(llmsCu, boQuaNgayLlms) !== chuanHoa(llmsMoi, boQuaNgayLlms))
+    lech.push('llms.txt')
+
+  if (lech.length)
     throw new Error(
-      'README.md không khớp với data/.snapshot.json — README do máy sinh, đừng sửa tay. ' +
+      `${lech.join(', ')} không khớp với data/.snapshot.json — các file này do máy sinh, đừng sửa tay. ` +
         'Chạy `GITHUB_TOKEN=$(gh auth token) node scripts/build.mjs` rồi commit lại.',
     )
 
-  console.log(`README khớp snapshot — ${snapshot.muc.length} mục.`)
+  console.log(`README.md, data/catalog.json, llms.txt khớp snapshot — ${snapshot.muc.length} mục.`)
 }
 
 async function main() {
@@ -174,28 +199,48 @@ async function main() {
   // mocRender, không phải Date.now(): --kiem dựng lại từ ngày ghi trong README
   // (tức nửa đêm UTC). Hai mốc lệch nhau vài giờ là đủ để một repo vượt mốc 183
   // ngày trong khoảng đó làm --kiem từ chối chính README mà lượt chạy này sinh.
-  const readmeMoi = renderReadme({ muc, chon_nhanh: data.chon_nhanh, bayGio: mocRender(Date.now()) })
+  const dauVao = {
+    muc,
+    chon_nhanh: data.chon_nhanh,
+    bayGio: mocRender(Date.now()),
+    trangWeb: TRANG_WEB,
+  }
+  const readmeMoi = renderReadme(dauVao)
+  const catalogMoi = JSON.stringify(taoCatalog(dauVao), null, 2) + '\n'
+  const llmsMoi = renderLlmsTxt(dauVao)
+
   const duongDanReadme = join(GOC, 'README.md')
-  const readmeCu = await readFile(duongDanReadme, 'utf8').catch(() => null)
+  const duongDanCatalog = join(GOC, 'data/catalog.json')
+  const duongDanLlms = join(GOC, 'llms.txt')
 
-  // Quyết định ghi dựa trên README đã render, không phải snapshot dữ liệu —
-  // nếu chỉ so snapshot, một sửa đổi renderReadme (sửa lỗi escape, viết lại
-  // phần mở đầu...) mà không đổi dữ liệu sẽ không bao giờ được ghi ra file.
-  // boQuaNgayChot (lib.mjs) bỏ đúng hai câu đổi theo thời điểm chạy. Chuẩn hoá
-  // CRLF vì trên checkout Windows git trả file về dạng CRLF, còn renderReadme
-  // luôn sinh LF — không chuẩn hoá thì nhánh "không đổi" không bao giờ chạy.
-  const chuanHoa = s => boQuaNgayChot(s.replace(/\r\n/g, '\n'))
+  const [readmeCu, catalogCu, llmsCu] = await Promise.all([
+    readFile(duongDanReadme, 'utf8').catch(() => null),
+    readFile(duongDanCatalog, 'utf8').catch(() => null),
+    readFile(duongDanLlms, 'utf8').catch(() => null),
+  ])
 
-  if (readmeCu !== null && chuanHoa(readmeCu) === chuanHoa(readmeMoi)) {
+  const khongDoi =
+    readmeCu !== null &&
+    catalogCu !== null &&
+    llmsCu !== null &&
+    chuanHoa(readmeCu, boQuaNgayChot) === chuanHoa(readmeMoi, boQuaNgayChot) &&
+    chuanHoa(catalogCu, boQuaNgayCatalog) === chuanHoa(catalogMoi, boQuaNgayCatalog) &&
+    chuanHoa(llmsCu, boQuaNgayLlms) === chuanHoa(llmsMoi, boQuaNgayLlms)
+
+  if (khongDoi) {
     console.log('Số liệu không đổi — không ghi file nào.')
     await inCanhBao()
     return
   }
 
   const snapshot = JSON.stringify({ muc, chon_nhanh: data.chon_nhanh }, null, 2) + '\n'
-  await writeFile(duongDanReadme, readmeMoi)
-  await writeFile(join(GOC, 'data/.snapshot.json'), snapshot)
-  console.log(`Đã ghi README.md — ${muc.length} mục, ${soLoi} lỗi truy cập.`)
+  await Promise.all([
+    writeFile(duongDanReadme, readmeMoi),
+    writeFile(duongDanCatalog, catalogMoi),
+    writeFile(duongDanLlms, llmsMoi),
+    writeFile(join(GOC, 'data/.snapshot.json'), snapshot),
+  ])
+  console.log(`Đã ghi README.md, data/catalog.json, llms.txt — ${muc.length} mục, ${soLoi} lỗi truy cập.`)
   await inCanhBao()
 }
 

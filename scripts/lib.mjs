@@ -1,11 +1,15 @@
 export const NEN_TANG_HOP_LE = ['macos', 'windows', 'linux']
 export const NHOM_HOP_LE = ['bo_go', 'thu_vien']
+export const CO_CHE_HOP_LE = [
+  'fcitx5', 'ibus', 'wayland', 'uinput', 'imkit', 'tsf', 'hook', 'fcitx4', 'x11',
+]
 
 // Allowlist, không phải danh sách gợi ý: khoá nào không có ở đây là lỗi. Gõ
 // "trangchu" thay "trang_chu" từng lọt qua cả hai cổng CI mà vẫn xanh, chỉ mất
 // im lặng liên kết của một mục.
 const KHOA_HOP_LE = new Set([
   'id', 'ten', 'repo', 'trang_chu', 'nen_tang', 'nhom', 'ghi_chu', 'giay_phep_ghi_tay',
+  'co_che', 'fork_tu',
 ])
 
 function urlHopLe(s) {
@@ -59,6 +63,21 @@ export function validateData(data) {
     if (typeof m.nhom === 'string' && m.nhom !== '' && !NHOM_HOP_LE.includes(m.nhom))
       loi.push(`${o}: nhom lạ "${m.nhom}"`)
 
+    if ('co_che' in m) {
+      if (m.nhom === 'thu_vien') {
+        loi.push(`${o}: co_che chỉ dùng cho nhóm bo_go`)
+      } else if (!Array.isArray(m.co_che) || m.co_che.length === 0) {
+        loi.push(`${o}: co_che phải là mảng không rỗng`)
+      } else {
+        const da = new Set()
+        for (const cc of m.co_che) {
+          if (!CO_CHE_HOP_LE.includes(cc)) loi.push(`${o}: co_che lạ "${cc}"`)
+          if (da.has(cc)) loi.push(`${o}: co_che trùng "${cc}"`)
+          da.add(cc)
+        }
+      }
+    }
+
     if (typeof m.ghi_chu === 'string' && m.ghi_chu.length > 90)
       loi.push(`${o}: ghi_chu quá 90 ký tự (${m.ghi_chu.length})`)
 
@@ -73,6 +92,18 @@ export function validateData(data) {
 
     if (theoId.has(m.id)) loi.push(`${o}: id trùng "${m.id}"`)
     theoId.set(m.id, m)
+  }
+
+  for (const [i, m] of data.muc.entries()) {
+    const o = `muc[${i}]`
+    if ('fork_tu' in m) {
+      if (typeof m.fork_tu !== 'string' || m.fork_tu.trim() === '')
+        loi.push(`${o}: fork_tu phải là chuỗi không rỗng`)
+      else if (m.fork_tu === m.id)
+        loi.push(`${o}: fork_tu không được tự trỏ chính mình`)
+      else if (!theoId.has(m.fork_tu))
+        loi.push(`${o}: fork_tu không tồn tại "${m.fork_tu}"`)
+    }
   }
 
   for (const os of Object.keys(data.chon_nhanh))
@@ -111,20 +142,20 @@ const NGUONG_HOAT_DONG = 183
 const NGUONG_CHAM = 730
 
 export function phanLoaiTrangThai(muc, bayGio) {
-  if (muc.loi_truy_cap) return { nhan: '❓', ten: 'Lỗi truy cập' }
-  if (!muc.repo) return { nhan: '⚫', ten: 'Không rõ' }
-  if (muc.archived) return { nhan: '📦', ten: 'Lưu trữ' }
+  if (muc.loi_truy_cap) return { ma: 'error', nhan: '❓', ten: 'Lỗi truy cập' }
+  if (!muc.repo) return { ma: 'no_repo', nhan: '⚫', ten: 'Không rõ' }
+  if (muc.archived) return { ma: 'archived', nhan: '📦', ten: 'Lưu trữ' }
 
   // GitHub trả pushed_at: null cho repo chưa có commit nào. Không chặn thì
   // Date.parse ra NaN, mọi so sánh dưới thành false và mục rơi thẳng xuống 🔴
   // "quá 24 tháng" — một khẳng định mà dữ liệu không hề chứa.
   const moc = Date.parse(muc.pushed_at)
-  if (!Number.isFinite(moc)) return { nhan: '⚪', ten: 'Chưa có commit' }
+  if (!Number.isFinite(moc)) return { ma: 'empty', nhan: '⚪', ten: 'Chưa có commit' }
 
   const soNgay = Math.floor((bayGio - moc) / NGAY)
-  if (soNgay <= NGUONG_HOAT_DONG) return { nhan: '🟢', ten: 'Hoạt động' }
-  if (soNgay <= NGUONG_CHAM) return { nhan: '🟡', ten: 'Chậm' }
-  return { nhan: '🔴', ten: 'Ngưng' }
+  if (soNgay <= NGUONG_HOAT_DONG) return { ma: 'active', nhan: '🟢', ten: 'Hoạt động' }
+  if (soNgay <= NGUONG_CHAM) return { ma: 'slow', nhan: '🟡', ten: 'Chậm' }
+  return { ma: 'inactive', nhan: '🔴', ten: 'Ngưng' }
 }
 
 // GitHub chỉ đọc được giấy phép khi repo có file LICENSE nó phân tích được, và
@@ -221,13 +252,21 @@ function lienKet(m) {
   return url ? `[${ten}](${url.replace(/\|/g, '%7C')})` : ten
 }
 
+function lienKetBang(m) {
+  const chinh = lienKet(m)
+  if (m.trang_chu && m.repo) {
+    return `${chinh} ([repo](https://github.com/${m.repo}))`
+  }
+  return chinh
+}
+
 function dongBang(m, bayGio, cotNenTang) {
   const tt = phanLoaiTrangThai(m, bayGio)
   const ngay = tt.nhan === '⚫' || tt.nhan === '❓' || tt.nhan === '⚪' ? '—' : m.pushed_at.slice(0, 7)
   const nt = cotNenTang
     ? ` ${NEN_TANG_HOP_LE.filter(k => m.nen_tang.includes(k)).map(k => TEN_NEN_TANG_NGAN[k]).join(' · ')} |`
     : ''
-  return `| ${lienKet(m)} |${nt} ${o(m.sao)} | ${tt.nhan} ${ngay} | ${o(m.giay_phep)} | ${escapeBang(m.ghi_chu)} |`
+  return `| ${lienKetBang(m)} |${nt} ${o(m.sao)} | ${tt.nhan} ${ngay} | ${o(m.giay_phep)} | ${escapeBang(m.ghi_chu)} |`
 }
 
 function bang(ds, bayGio, cotNenTang = false) {
@@ -241,11 +280,42 @@ function bang(ds, bayGio, cotNenTang = false) {
   ]
 }
 
-export function renderReadme({ muc, chon_nhanh, bayGio }) {
+function laMucCu(m, bayGio) {
+  const ma = phanLoaiTrangThai(m, bayGio).ma
+  return ma === 'inactive' || ma === 'archived'
+}
+
+function bangPhanNhom(ds, bayGio, cotNenTang = false) {
+  if (ds.length === 0) return ['_Chưa có mục nào._']
+  const chinh = []
+  const cu = []
+  for (const m of ds) {
+    if (laMucCu(m, bayGio)) cu.push(m)
+    else chinh.push(m)
+  }
+  if (chinh.length === 0 || cu.length === 0) return bang(ds, bayGio, cotNenTang)
+  return [
+    ...bang(chinh, bayGio, cotNenTang),
+    '',
+    '<details>',
+    `<summary>Đã ngưng / lưu trữ (${cu.length} mục — 🔴 hoặc 📦)</summary>`,
+    '',
+    ...bang(cu, bayGio, cotNenTang),
+    '',
+    '</details>',
+  ]
+}
+
+export function renderReadme({ muc, chon_nhanh, bayGio, trangWeb = null }) {
   const theoNhom = new Map([...NHOM_BO_GO, 'thu_vien'].map(k => [k, []]))
   for (const m of muc) theoNhom.get(chonNhom(m)).push(m)
   const theoId = new Map(muc.map(m => [m.id, m]))
   const ngayChot = new Date(bayGio).toISOString().slice(0, 10)
+
+  const dongBot = '🤖 **Cho bot/AI:** [catalog.json](data/catalog.json) · [llms.txt](llms.txt) · [schema](data/ime.schema.json)'
+  const thanhTruyCap = trangWeb
+    ? `🌐 **Bản web lọc nhanh theo OS & cơ chế:** [${trangWeb.replace(/^https?:\/\//, '').replace(/\/$/, '')}](${trangWeb}) · ${dongBot}`
+    : dongBot
 
   const p = [
     '# Awesome Vietnamese IME',
@@ -257,6 +327,8 @@ export function renderReadme({ muc, chon_nhanh, bayGio }) {
     'Nhãn theo lần push gần nhất: 🟢 trong 6 tháng · 🟡 6–24 tháng · 🔴 quá 24 tháng · 📦 repo đã lưu trữ · ⚪ repo chưa có commit · ⚫ không có repo GitHub chứa mã nguồn bộ gõ · ❓ không truy cập được repo.',
     '',
     'Lần push cuối trả lời "còn ai đụng vào không", **không** phải "bản tải về còn mới không" — repo có commit mà bản phát hành cũ mèm thì cột Ghi chú nói.',
+    '',
+    thanhTruyCap,
     '',
     '## Chọn nhanh',
     '',
@@ -277,7 +349,12 @@ export function renderReadme({ muc, chon_nhanh, bayGio }) {
     p.push(`| ${TEN_NHOM[os]} | ${goiY} |`)
   }
 
-  p.push('', '## Bộ gõ')
+  p.push(
+    '',
+    `Nhảy nhanh: [macOS (${theoNhom.get('macos').length})](#macos) · [Windows (${theoNhom.get('windows').length})](#windows) · [Linux (${theoNhom.get('linux').length})](#linux) · [Đa nền tảng (${theoNhom.get('da_nen').length})](#đa-nền-tảng) · [Thư viện & engine (${theoNhom.get('thu_vien').length})](#thư-viện--engine)`,
+    '',
+    '## Bộ gõ',
+  )
   for (const k of NHOM_BO_GO) {
     p.push('', `### ${TEN_NHOM[k]}`, '')
     // Bảng theo OS chỉ chứa mục độc quyền OS đó, nên nó giấu mất phân nửa số bộ
@@ -287,7 +364,7 @@ export function renderReadme({ muc, chon_nhanh, bayGio }) {
     const them = k === 'da_nen' ? 0 : theoNhom.get('da_nen').filter(m => m.nen_tang.includes(k)).length
     if (them > 0)
       p.push(`Ngoài ra còn ${them} bộ gõ đa nền tảng cũng chạy trên ${TEN_NHOM[k]} — xem [Đa nền tảng](#đa-nền-tảng).`, '')
-    p.push(...bang(theoNhom.get(k), bayGio, k === 'da_nen'))
+    p.push(...bangPhanNhom(theoNhom.get(k), bayGio, k === 'da_nen'))
   }
 
   p.push(
@@ -296,13 +373,13 @@ export function renderReadme({ muc, chon_nhanh, bayGio }) {
     '',
     'Cho người muốn tự viết bộ gõ chứ không phải đi tìm bộ gõ để dùng.',
     '',
-    ...bang(theoNhom.get('thu_vien'), bayGio, true),
+    ...bangPhanNhom(theoNhom.get('thu_vien'), bayGio, true),
     '',
     '---',
     '',
     `Số liệu chốt ngày ${ngayChot}.`,
     '',
-    'Thiếu bộ gõ nào thì sửa [`data/ime.json`](data/ime.json) — xem [CONTRIBUTING.md](CONTRIBUTING.md). **Đừng sửa README.md, file này do máy sinh ra.**',
+    'Thiếu bộ gõ nào thì sửa [`data/ime.json`](data/ime.json) — xem [CONTRIBUTING.md](CONTRIBUTING.md). **Đừng sửa `README.md`, `data/catalog.json` hay `llms.txt` — các file này do máy sinh.**',
     '',
     'Không rành Git thì [mở issue](../../issues/new/choose) kèm tên bộ gõ và liên kết là đủ.',
     '',
@@ -311,6 +388,148 @@ export function renderReadme({ muc, chon_nhanh, bayGio }) {
   )
 
   return p.join('\n')
+}
+
+export function taoCatalog({ muc, chon_nhanh, bayGio, trangWeb = null }) {
+  const ngayChot = new Date(bayGio).toISOString().slice(0, 10)
+  const sap = sapXep(muc)
+
+  const counts = {
+    total: sap.length,
+    bo_go: 0,
+    thu_vien: 0,
+    active: 0,
+    inactive_or_archived: 0,
+    by_os: { macos: 0, windows: 0, linux: 0 },
+  }
+
+  const items = sap.map(m => {
+    const tt = phanLoaiTrangThai(m, bayGio)
+    const platforms = NEN_TANG_HOP_LE.filter(k => m.nen_tang.includes(k))
+    if (m.nhom === 'thu_vien') counts.thu_vien++
+    else {
+      counts.bo_go++
+      for (const os of platforms) counts.by_os[os]++
+    }
+    if (tt.ma === 'active') counts.active++
+    if (tt.ma === 'inactive' || tt.ma === 'archived') counts.inactive_or_archived++
+
+    const githubUrl = m.repo ? `https://github.com/${m.repo}` : null
+    const homepage = m.trang_chu ?? null
+    return {
+      id: m.id,
+      name: m.ten,
+      category: m.nhom === 'thu_vien' ? 'library' : 'ime',
+      section: chonNhom(m),
+      platforms,
+      mechanisms: Array.isArray(m.co_che) ? [...m.co_che] : [],
+      fork_of: m.fork_tu ?? null,
+      repo: m.repo,
+      github_url: githubUrl,
+      homepage,
+      url: homepage || githubUrl,
+      stars: m.sao ?? null,
+      license: m.giay_phep === 'NOASSERTION' ? 'other' : (m.giay_phep ?? null),
+      pushed_at: m.pushed_at ?? null,
+      archived: Boolean(m.archived),
+      status: tt.ma,
+      status_emoji: tt.nhan,
+      status_label_vi: tt.ten,
+      summary_vi: m.ghi_chu,
+    }
+  })
+
+  return {
+    schema_version: 1,
+    generated_date: ngayChot,
+    site_url: trangWeb || null,
+    thresholds_days: {
+      active: NGUONG_HOAT_DONG,
+      slow: NGUONG_CHAM,
+    },
+    counts,
+    quick_picks: chon_nhanh,
+    items,
+  }
+}
+
+function dinhDangDongLlms(item) {
+  const parts = [`${item.name} [id:${item.id}]`, item.platforms.join(',')]
+  if (item.mechanisms.length) parts.push(`mech:${item.mechanisms.join('+')}`)
+  if (item.fork_of) parts.push(`fork_of:${item.fork_of}`)
+  const month = item.pushed_at ? ` (${item.pushed_at.slice(0, 7)})` : ''
+  parts.push(`${item.status}${month}`)
+  parts.push(item.stars === null ? 'no-repo' : `${item.stars}★`)
+  parts.push(`lic:${item.license || 'unspecified'}`)
+
+  const urls = []
+  if (item.homepage) urls.push(item.homepage)
+  if (item.github_url) urls.push(item.github_url)
+  return `- ${parts.join(' | ')} | ${urls.join(' | ')} — ${item.summary_vi}`
+}
+
+export function renderLlmsTxt({ muc, chon_nhanh, bayGio, trangWeb = null }) {
+  const cat = taoCatalog({ muc, chon_nhanh, bayGio, trangWeb })
+  const theoId = new Map(cat.items.map(it => [it.id, it]))
+
+  const base = trangWeb ? trangWeb.replace(/\/?$/, '/') : null
+  const lines = [
+    '# Awesome Vietnamese IME',
+    '',
+    '> Curated directory of desktop Vietnamese input methods (macOS, Windows, Linux) and libraries/engines, updated weekly from GitHub API.',
+    '',
+    `Updated: ${cat.generated_date}`,
+  ]
+  if (base) {
+    lines.push(
+      `Web UI: ${base}`,
+      `Catalog JSON: ${base}catalog.json (repo: data/catalog.json)`,
+      `LLMs index: ${base}llms.txt (repo: llms.txt)`,
+      `Schema: ${base}ime.schema.json (repo: data/ime.schema.json)`,
+    )
+  } else {
+    lines.push(
+      'Catalog JSON: data/catalog.json',
+      'LLMs index: llms.txt',
+      'Schema: data/ime.schema.json',
+    )
+  }
+  lines.push('Source data: data/ime.json', '')
+
+  lines.push('## Quick Picks', '')
+  for (const os of NEN_TANG_HOP_LE) {
+    const list = chon_nhanh[os]
+      .map(id => {
+        const it = theoId.get(id)
+        const sao = it.stars === null ? 'no-repo' : `${it.stars}★`
+        return `${it.name} [${it.id}] (${it.status}, ${sao}, ${it.url})`
+      })
+      .join('; ')
+    lines.push(`- ${os}: ${list}`)
+  }
+
+  const activeImes = []
+  const inactiveImes = []
+  const libs = []
+  for (const it of cat.items) {
+    if (it.category === 'library') libs.push(it)
+    else if (it.status === 'inactive' || it.status === 'archived') inactiveImes.push(it)
+    else activeImes.push(it)
+  }
+
+  lines.push('', `## Active & Maintained Desktop IMEs (${activeImes.length})`, '')
+  for (const it of activeImes) lines.push(dinhDangDongLlms(it))
+
+  lines.push('', `## Inactive / Archived Desktop IMEs (${inactiveImes.length})`, '')
+  if (inactiveImes.length === 0) lines.push('- (none)')
+  else for (const it of inactiveImes) lines.push(dinhDangDongLlms(it))
+
+  lines.push('', `## Libraries & Engines (${libs.length})`, '')
+  if (libs.length === 0) lines.push('- (none)')
+  else for (const it of libs) lines.push(dinhDangDongLlms(it))
+
+  lines.push('')
+  return lines.join('\n')
 }
 
 // MỘT hằng cho cả ba nơi dùng tới câu ngày chốt: renderReadme sinh ra nó,
@@ -326,6 +545,14 @@ export function boQuaNgayChot(s) {
   return s
     .replace(/\(chốt lần cuối: \d{4}-\d{2}-\d{2}\)/g, '(chốt lần cuối: …)')
     .replace(new RegExp(RE_NGAY_CHOT.source, 'gm'), 'Số liệu chốt ngày ….')
+}
+
+export function boQuaNgayCatalog(s) {
+  return s.replace(/"generated_date":\s*"\d{4}-\d{2}-\d{2}"/, '"generated_date": "…"')
+}
+
+export function boQuaNgayLlms(s) {
+  return s.replace(/^Updated:\s*\d{4}-\d{2}-\d{2}$/m, 'Updated: …')
 }
 
 const TY_LE_LOI_TOI_DA = 0.3

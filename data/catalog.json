@@ -1,0 +1,1879 @@
+{
+  "schema_version": 1,
+  "generated_date": "2026-12-04",
+  "site_url": "https://xom11.github.io/awesome-vietnamese-ime/",
+  "thresholds_days": {
+    "active": 183,
+    "slow": 730
+  },
+  "counts": {
+    "total": 71,
+    "bo_go": 62,
+    "thu_vien": 9,
+    "active": 53,
+    "inactive_or_archived": 11,
+    "by_os": {
+      "macos": 32,
+      "windows": 23,
+      "linux": 37
+    }
+  },
+  "quick_picks": {
+    "macos": [
+      "gonhanh",
+      "xkey",
+      "vikey"
+    ],
+    "windows": [
+      "vkey",
+      "viettelex",
+      "unikey"
+    ],
+    "linux": [
+      "fcitx5-lotus",
+      "ngosen",
+      "ibus-bamboo"
+    ]
+  },
+  "items": [
+    {
+      "id": "ibus-bamboo",
+      "name": "IBus Bamboo",
+      "category": "ime",
+      "section": "linux",
+      "platforms": [
+        "linux"
+      ],
+      "mechanisms": [
+        "ibus"
+      ],
+      "fork_of": null,
+      "repo": "BambooEngine/ibus-bamboo",
+      "github_url": "https://github.com/BambooEngine/ibus-bamboo",
+      "homepage": null,
+      "url": "https://github.com/BambooEngine/ibus-bamboo",
+      "stars": 1515,
+      "license": "GPL-3.0",
+      "pushed_at": "2026-07-03T00:30:06Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Bộ gõ IBus nhiều sao nhất Linux, nhưng tác giả tự nhận dự án đã đình trệ."
+    },
+    {
+      "id": "openkey",
+      "name": "OpenKey",
+      "category": "ime",
+      "section": "da_nen",
+      "platforms": [
+        "macos",
+        "windows"
+      ],
+      "mechanisms": [
+        "hook"
+      ],
+      "fork_of": null,
+      "repo": "tuyenvm/OpenKey",
+      "github_url": "https://github.com/tuyenvm/OpenKey",
+      "homepage": "https://open-key.org",
+      "url": "https://open-key.org",
+      "stars": 982,
+      "license": "GPL-3.0",
+      "pushed_at": "2026-06-15T15:27:55Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Phổ biến nhất trên macOS, dùng kỹ thuật Backspace; bản cuối 2.0.5 từ 2022."
+    },
+    {
+      "id": "gonhanh",
+      "name": "Gõ Nhanh",
+      "category": "ime",
+      "section": "da_nen",
+      "platforms": [
+        "macos",
+        "linux"
+      ],
+      "mechanisms": [
+        "hook",
+        "fcitx5"
+      ],
+      "fork_of": null,
+      "repo": "khaphanspace/gonhanh.org",
+      "github_url": "https://github.com/khaphanspace/gonhanh.org",
+      "homepage": "https://gonhanh.org",
+      "url": "https://gonhanh.org",
+      "stars": 787,
+      "license": "BSD-3-Clause",
+      "pushed_at": "2026-12-03T22:48:10Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Lõi Rust, tối ưu <10ms độ trễ, nhớ chế độ theo app; bản Linux hiện ở dạng beta."
+    },
+    {
+      "id": "fcitx5-lotus",
+      "name": "Fcitx5 Lotus",
+      "category": "ime",
+      "section": "linux",
+      "platforms": [
+        "linux"
+      ],
+      "mechanisms": [
+        "fcitx5",
+        "uinput",
+        "wayland"
+      ],
+      "fork_of": "vmk",
+      "repo": "LotusInputMethod/fcitx5-lotus",
+      "github_url": "https://github.com/LotusInputMethod/fcitx5-lotus",
+      "homepage": "https://lotusinputmethod.github.io/",
+      "url": "https://lotusinputmethod.github.io/",
+      "stars": 577,
+      "license": "GPL-3.0",
+      "pushed_at": "2026-12-03T16:37:39Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Fork từ VMK, gõ không để lại gạch chân preedit, hiện là bản Fcitx5 sống nhất."
+    },
+    {
+      "id": "xkey",
+      "name": "XKey",
+      "category": "ime",
+      "section": "macos",
+      "platforms": [
+        "macos"
+      ],
+      "mechanisms": [
+        "hook",
+        "imkit"
+      ],
+      "fork_of": null,
+      "repo": "xmannv/xkey",
+      "github_url": "https://github.com/xmannv/xkey",
+      "homepage": null,
+      "url": "https://github.com/xmannv/xkey",
+      "stars": 556,
+      "license": "MIT",
+      "pushed_at": "2026-12-01T04:46:14Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Bộ gõ macOS viết Swift, nhiều tính năng: macro, từ điển, dịch nhanh 30+ ngôn ngữ."
+    },
+    {
+      "id": "vikey",
+      "name": "Vikey",
+      "category": "ime",
+      "section": "da_nen",
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "mechanisms": [
+        "hook",
+        "ibus"
+      ],
+      "fork_of": "openkey",
+      "repo": "tonyminibot/Vikey",
+      "github_url": "https://github.com/tonyminibot/Vikey",
+      "homepage": "https://vikey.app",
+      "url": "https://vikey.app",
+      "stars": 308,
+      "license": "GPL-3.0",
+      "pushed_at": "2026-12-02T19:03:36Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Fork từ OpenKey, tự chuyển Anh–Việt theo ngữ cảnh, bảo vệ từ khoá lập trình."
+    },
+    {
+      "id": "goxkey",
+      "name": "Gõkey",
+      "category": "ime",
+      "section": "macos",
+      "platforms": [
+        "macos"
+      ],
+      "mechanisms": [
+        "hook"
+      ],
+      "fork_of": null,
+      "repo": "huytd/goxkey",
+      "github_url": "https://github.com/huytd/goxkey",
+      "homepage": null,
+      "url": "https://github.com/huytd/goxkey",
+      "stars": 280,
+      "license": "BSD-3-Clause",
+      "pushed_at": "2026-09-23T16:52:08Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Bộ gõ macOS viết Rust, tối giản, không có tính năng nào ngoài gõ tiếng Việt."
+    },
+    {
+      "id": "vkey",
+      "name": "VKey",
+      "category": "ime",
+      "section": "windows",
+      "platforms": [
+        "windows"
+      ],
+      "mechanisms": [
+        "hook"
+      ],
+      "fork_of": null,
+      "repo": "phatMT97/VKey",
+      "github_url": "https://github.com/phatMT97/VKey",
+      "homepage": null,
+      "url": "https://github.com/phatMT97/VKey",
+      "stars": 182,
+      "license": "GPL-3.0",
+      "pushed_at": "2026-12-02T14:52:59Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Bộ gõ Windows nguồn mở, build có ký số qua SignPath, cập nhật rất đều."
+    },
+    {
+      "id": "phtv",
+      "name": "PHTV",
+      "category": "ime",
+      "section": "macos",
+      "platforms": [
+        "macos"
+      ],
+      "mechanisms": [
+        "hook"
+      ],
+      "fork_of": null,
+      "repo": "PhamHungTien/PHTV",
+      "github_url": "https://github.com/PhamHungTien/PHTV",
+      "homepage": "https://phamhungtien.com/PHTV/",
+      "url": "https://phamhungtien.com/PHTV/",
+      "stars": 176,
+      "license": "AGPL-3.0",
+      "pushed_at": "2026-12-02T14:25:18Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Bộ gõ macOS 14+ viết SwiftUI, xử lý cục bộ, bắt phím CGEventTap, tự cập nhật Sparkle."
+    },
+    {
+      "id": "vi-rs",
+      "name": "vi-rs",
+      "category": "library",
+      "section": "thu_vien",
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "mechanisms": [],
+      "fork_of": null,
+      "repo": "ZeroX-DG/vi-rs",
+      "github_url": "https://github.com/ZeroX-DG/vi-rs",
+      "homepage": null,
+      "url": "https://github.com/ZeroX-DG/vi-rs",
+      "stars": 155,
+      "license": "MIT",
+      "pushed_at": "2026-06-22T08:14:30Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Thư viện Rust thuần xử lý dấu, không giao diện, để nhúng vào bộ gõ tự viết."
+    },
+    {
+      "id": "ibus-unikey",
+      "name": "IBus Unikey",
+      "category": "ime",
+      "section": "linux",
+      "platforms": [
+        "linux"
+      ],
+      "mechanisms": [
+        "ibus"
+      ],
+      "fork_of": "unikey",
+      "repo": "vn-input/ibus-unikey",
+      "github_url": "https://github.com/vn-input/ibus-unikey",
+      "homepage": null,
+      "url": "https://github.com/vn-input/ibus-unikey",
+      "stars": 147,
+      "license": "GPL-3.0",
+      "pushed_at": "2025-07-21T17:15:24Z",
+      "archived": false,
+      "status": "slow",
+      "status_emoji": "🟡",
+      "status_label_vi": "Chậm",
+      "summary_vi": "Nhân Unikey chạy trên IBus, có trước fcitx5-unikey; README báo đã ngừng hỗ trợ."
+    },
+    {
+      "id": "fcitx5-unikey",
+      "name": "Fcitx5 Unikey",
+      "category": "ime",
+      "section": "linux",
+      "platforms": [
+        "linux"
+      ],
+      "mechanisms": [
+        "fcitx5"
+      ],
+      "fork_of": "unikey",
+      "repo": "fcitx/fcitx5-unikey",
+      "github_url": "https://github.com/fcitx/fcitx5-unikey",
+      "homepage": null,
+      "url": "https://github.com/fcitx/fcitx5-unikey",
+      "stars": 134,
+      "license": "GPL-2.0-or-later",
+      "pushed_at": "2026-11-27T21:50:13Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Nhân Unikey cho Fcitx5; README ibus-bamboo khuyên chuyển sang nếu chạy Wayland."
+    },
+    {
+      "id": "viettelex",
+      "name": "VietTelex",
+      "category": "ime",
+      "section": "da_nen",
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "mechanisms": [
+        "imkit",
+        "tsf",
+        "ibus",
+        "fcitx5"
+      ],
+      "fork_of": null,
+      "repo": "ptrinh/VietTelex",
+      "github_url": "https://github.com/ptrinh/VietTelex",
+      "homepage": "https://viettelex.com",
+      "url": "https://viettelex.com",
+      "stars": 109,
+      "license": "MIT",
+      "pushed_at": "2026-12-04T04:41:43Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "IME native (IMKit/Windows/Linux) không gạch chân, giữ từ tiếng Anh, có app mobile."
+    },
+    {
+      "id": "ngosen",
+      "name": "Ngó Sen",
+      "category": "ime",
+      "section": "linux",
+      "platforms": [
+        "linux"
+      ],
+      "mechanisms": [
+        "fcitx5",
+        "ibus",
+        "wayland"
+      ],
+      "fork_of": "fcitx5-lotus",
+      "repo": "ngosen/ngosen",
+      "github_url": "https://github.com/ngosen/ngosen",
+      "homepage": "https://ngosen.github.io",
+      "url": "https://ngosen.github.io",
+      "stars": 104,
+      "license": "GPL-3.0",
+      "pushed_at": "2026-12-04T10:13:05Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Fork từ fcitx5-lotus (cũ: LotusVibe), bỏ uinput server, có thêm bản IBus/Wayland."
+    },
+    {
+      "id": "v7",
+      "name": "v7",
+      "category": "ime",
+      "section": "macos",
+      "platforms": [
+        "macos"
+      ],
+      "mechanisms": [],
+      "fork_of": null,
+      "repo": "ducngg/v7",
+      "github_url": "https://github.com/ducngg/v7",
+      "homepage": null,
+      "url": "https://github.com/ducngg/v7",
+      "stars": 104,
+      "license": "Apache-2.0",
+      "pushed_at": "2025-05-13T02:31:24Z",
+      "archived": false,
+      "status": "slow",
+      "status_emoji": "🟡",
+      "status_label_vi": "Chậm",
+      "summary_vi": "Kiểu gõ dự đoán từ phụ âm đầu và dấu (bài IJCAI 2025); app PyQt5, đóng gói macOS."
+    },
+    {
+      "id": "vnkey",
+      "name": "VnKey",
+      "category": "ime",
+      "section": "da_nen",
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "mechanisms": [
+        "imkit",
+        "hook",
+        "fcitx5",
+        "ibus"
+      ],
+      "fork_of": null,
+      "repo": "marixdev/vnkey",
+      "github_url": "https://github.com/marixdev/vnkey",
+      "homepage": "https://vnkey.app",
+      "url": "https://vnkey.app",
+      "stars": 104,
+      "license": "GPL-3.0",
+      "pushed_at": "2026-04-03T05:20:42Z",
+      "archived": false,
+      "status": "slow",
+      "status_emoji": "🟡",
+      "status_label_vi": "Chậm",
+      "summary_vi": "Viết Rust, đóng gói sẵn cho cả Fcitx5, IBus, deb/rpm/nixos."
+    },
+    {
+      "id": "vmk",
+      "name": "VMK",
+      "category": "ime",
+      "section": "linux",
+      "platforms": [
+        "linux"
+      ],
+      "mechanisms": [
+        "fcitx5"
+      ],
+      "fork_of": "fcitx5-bamboo",
+      "repo": "thanhpy2009/VMK",
+      "github_url": "https://github.com/thanhpy2009/VMK",
+      "homepage": null,
+      "url": "https://github.com/thanhpy2009/VMK",
+      "stars": 103,
+      "license": "GPL-3.0",
+      "pushed_at": "2026-09-20T14:43:34Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Dựng trên fcitx5-bamboo, thêm cơ chế không gạch chân kiểu UniKey; alpha, tạm dừng."
+    },
+    {
+      "id": "unikey-wayland",
+      "name": "Unikey-Wayland",
+      "category": "ime",
+      "section": "da_nen",
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "mechanisms": [
+        "uinput",
+        "hook"
+      ],
+      "fork_of": null,
+      "repo": "ubuntu2310fake/Unikey-Wayland",
+      "github_url": "https://github.com/ubuntu2310fake/Unikey-Wayland",
+      "homepage": null,
+      "url": "https://github.com/ubuntu2310fake/Unikey-Wayland",
+      "stars": 99,
+      "license": "GPL-3.0",
+      "pushed_at": "2026-10-01T13:13:44Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Lõi Bamboo + Qt 6; Linux chạy daemon độc lập kèm XKB, có thêm bản Windows."
+    },
+    {
+      "id": "ibus-bogo",
+      "name": "IBus BoGo",
+      "category": "ime",
+      "section": "linux",
+      "platforms": [
+        "linux"
+      ],
+      "mechanisms": [
+        "ibus"
+      ],
+      "fork_of": null,
+      "repo": "BoGoEngine/ibus-bogo",
+      "github_url": "https://github.com/BoGoEngine/ibus-bogo",
+      "homepage": null,
+      "url": "https://github.com/BoGoEngine/ibus-bogo",
+      "stars": 92,
+      "license": "GPL-3.0",
+      "pushed_at": "2017-10-19T09:11:08Z",
+      "archived": true,
+      "status": "archived",
+      "status_emoji": "📦",
+      "status_label_vi": "Lưu trữ",
+      "summary_vi": "Bộ gõ IBus của engine BoGo, ngưng 2017; cần Qt4 nên không cài được nữa."
+    },
+    {
+      "id": "nakl",
+      "name": "NAKL",
+      "category": "ime",
+      "section": "macos",
+      "platforms": [
+        "macos"
+      ],
+      "mechanisms": [],
+      "fork_of": null,
+      "repo": "huyphan/NAKL",
+      "github_url": "https://github.com/huyphan/NAKL",
+      "homepage": null,
+      "url": "https://github.com/huyphan/NAKL",
+      "stars": 86,
+      "license": "GPL-3.0",
+      "pushed_at": "2021-07-26T13:54:04Z",
+      "archived": false,
+      "status": "inactive",
+      "status_emoji": "🔴",
+      "status_label_vi": "Ngưng",
+      "summary_vi": "Bộ gõ macOS cũ, dùng lại thuật toán và bảng phím của xvnkb; ngừng từ 2021."
+    },
+    {
+      "id": "fcitx5-bamboo",
+      "name": "Fcitx5 Bamboo",
+      "category": "ime",
+      "section": "linux",
+      "platforms": [
+        "linux"
+      ],
+      "mechanisms": [
+        "fcitx5"
+      ],
+      "fork_of": null,
+      "repo": "fcitx/fcitx5-bamboo",
+      "github_url": "https://github.com/fcitx/fcitx5-bamboo",
+      "homepage": null,
+      "url": "https://github.com/fcitx/fcitx5-bamboo",
+      "stars": 77,
+      "license": "LGPL-2.1-or-later",
+      "pushed_at": "2026-09-06T03:21:59Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Addon Fcitx5 chính chủ dùng lõi bamboo-core (Go); là thượng nguồn của VMK."
+    },
+    {
+      "id": "vietc",
+      "name": "Viet+",
+      "category": "ime",
+      "section": "linux",
+      "platforms": [
+        "linux"
+      ],
+      "mechanisms": [
+        "uinput",
+        "wayland"
+      ],
+      "fork_of": null,
+      "repo": "vndangkhoa/vietc",
+      "github_url": "https://github.com/vndangkhoa/vietc",
+      "homepage": null,
+      "url": "https://github.com/vndangkhoa/vietc",
+      "stars": 62,
+      "license": "MIT",
+      "pushed_at": "2026-11-09T03:42:53Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Gõ Linux qua uinput trực tiếp, không qua khung IBus/Fcitx, còn thử nghiệm."
+    },
+    {
+      "id": "funput",
+      "name": "Funput",
+      "category": "ime",
+      "section": "da_nen",
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "mechanisms": [
+        "fcitx5",
+        "ibus"
+      ],
+      "fork_of": null,
+      "repo": "Funput/Funput",
+      "github_url": "https://github.com/Funput/Funput",
+      "homepage": "https://funput.app",
+      "url": "https://funput.app",
+      "stars": 59,
+      "license": "MIT",
+      "pushed_at": "2026-12-01T17:25:05Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Dùng chung một lõi cho mọi nền tảng, có cả bàn phím iOS/Android riêng."
+    },
+    {
+      "id": "fcitx-unikey",
+      "name": "Fcitx Unikey",
+      "category": "ime",
+      "section": "linux",
+      "platforms": [
+        "linux"
+      ],
+      "mechanisms": [
+        "fcitx4"
+      ],
+      "fork_of": "unikey",
+      "repo": "fcitx/fcitx-unikey",
+      "github_url": "https://github.com/fcitx/fcitx-unikey",
+      "homepage": null,
+      "url": "https://github.com/fcitx/fcitx-unikey",
+      "stars": 53,
+      "license": "GPL-3.0",
+      "pushed_at": "2023-04-25T20:26:59Z",
+      "archived": true,
+      "status": "archived",
+      "status_emoji": "📦",
+      "status_label_vi": "Lưu trữ",
+      "summary_vi": "Bản Fcitx 4 tiền nhiệm của fcitx5-unikey, lưu trữ từ 2023 khi Fcitx 4 dừng hỗ trợ."
+    },
+    {
+      "id": "viettype",
+      "name": "VietType",
+      "category": "ime",
+      "section": "windows",
+      "platforms": [
+        "windows"
+      ],
+      "mechanisms": [
+        "tsf"
+      ],
+      "fork_of": null,
+      "repo": "dinhngtu/VietType",
+      "github_url": "https://github.com/dinhngtu/VietType",
+      "homepage": null,
+      "url": "https://github.com/dinhngtu/VietType",
+      "stars": 53,
+      "license": "GPL-3.0",
+      "pushed_at": "2026-07-26T18:32:03Z",
+      "archived": true,
+      "status": "archived",
+      "status_emoji": "📦",
+      "status_label_vi": "Lưu trữ",
+      "summary_vi": "Bộ gõ Windows nguồn mở có xác thực build (provenance), đã lưu trữ từ 2026-07."
+    },
+    {
+      "id": "mkey",
+      "name": "MKey",
+      "category": "ime",
+      "section": "macos",
+      "platforms": [
+        "macos"
+      ],
+      "mechanisms": [
+        "hook"
+      ],
+      "fork_of": "openkey",
+      "repo": "maclifevn/mkey",
+      "github_url": "https://github.com/maclifevn/mkey",
+      "homepage": null,
+      "url": "https://github.com/maclifevn/mkey",
+      "stars": 50,
+      "license": "GPL-3.0",
+      "pushed_at": "2026-11-15T14:18:28Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Dựng lại giao diện SwiftUI từ lõi OpenKey cho macOS 14–26, tự hồi phục event tap."
+    },
+    {
+      "id": "vielotus-im",
+      "name": "VieLotusIM",
+      "category": "ime",
+      "section": "da_nen",
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "mechanisms": [
+        "imkit",
+        "tsf",
+        "ibus",
+        "fcitx5"
+      ],
+      "fork_of": null,
+      "repo": "stevedat/VieLotus-IM",
+      "github_url": "https://github.com/stevedat/VieLotus-IM",
+      "homepage": "https://stevedat.github.io/VieLotus-IM/",
+      "url": "https://stevedat.github.io/VieLotus-IM/",
+      "stars": 31,
+      "license": "GPL-3.0",
+      "pushed_at": "2026-12-04T01:48:59Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "IME native (IMKit, TSF, IBus/Fcitx5) dùng Swift và C++20, hỗ trợ gõ song ngữ."
+    },
+    {
+      "id": "skey",
+      "name": "SKey",
+      "category": "ime",
+      "section": "linux",
+      "platforms": [
+        "linux"
+      ],
+      "mechanisms": [
+        "fcitx5",
+        "uinput",
+        "wayland"
+      ],
+      "fork_of": null,
+      "repo": "collyn/skey",
+      "github_url": "https://github.com/collyn/skey",
+      "homepage": null,
+      "url": "https://github.com/collyn/skey",
+      "stars": 30,
+      "license": "GPL-3.0",
+      "pushed_at": "2026-12-02T03:04:03Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Lõi Rust (skey-engine) + Fcitx5/Qt6, tự chọn 5 chế độ xuất (uinput, libei, preedit)."
+    },
+    {
+      "id": "bogoengine",
+      "name": "bogoengine",
+      "category": "library",
+      "section": "thu_vien",
+      "platforms": [
+        "linux"
+      ],
+      "mechanisms": [],
+      "fork_of": null,
+      "repo": "cmpitg/bogoengine",
+      "github_url": "https://github.com/cmpitg/bogoengine",
+      "homepage": null,
+      "url": "https://github.com/cmpitg/bogoengine",
+      "stars": 26,
+      "license": "GPL-3.0",
+      "pushed_at": "2013-11-08T09:09:48Z",
+      "archived": false,
+      "status": "inactive",
+      "status_emoji": "🔴",
+      "status_label_vi": "Ngưng",
+      "summary_vi": "Thư viện C++ gốc cho bộ gõ Linux, ngừng phát triển từ 2013, có giá trị lịch sử."
+    },
+    {
+      "id": "fkey",
+      "name": "FKey",
+      "category": "ime",
+      "section": "windows",
+      "platforms": [
+        "windows"
+      ],
+      "mechanisms": [
+        "hook"
+      ],
+      "fork_of": "gonhanh",
+      "repo": "miken90/fkey",
+      "github_url": "https://github.com/miken90/fkey",
+      "homepage": null,
+      "url": "https://github.com/miken90/fkey",
+      "stars": 26,
+      "license": "BSD-3-Clause",
+      "pushed_at": "2026-10-20T03:04:46Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Fork từ Gõ Nhanh cho Windows, bản portable ~11MB viết Rust, không cần cài đặt."
+    },
+    {
+      "id": "uvie-rs",
+      "name": "uvie-rs",
+      "category": "library",
+      "section": "thu_vien",
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "mechanisms": [],
+      "fork_of": null,
+      "repo": "uvie-project/uvie-rs",
+      "github_url": "https://github.com/uvie-project/uvie-rs",
+      "homepage": null,
+      "url": "https://github.com/uvie-project/uvie-rs",
+      "stars": 24,
+      "license": "MIT OR Apache-2.0",
+      "pushed_at": "2026-12-04T07:09:08Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Thư viện Rust no_std/no-alloc, tối ưu độ trễ dưới micro-giây mỗi phím gõ."
+    },
+    {
+      "id": "areca-ime",
+      "name": "Areca IME",
+      "category": "ime",
+      "section": "linux",
+      "platforms": [
+        "linux"
+      ],
+      "mechanisms": [
+        "fcitx5",
+        "uinput"
+      ],
+      "fork_of": null,
+      "repo": "xhkzeroone/ArecaIME",
+      "github_url": "https://github.com/xhkzeroone/ArecaIME",
+      "homepage": null,
+      "url": "https://github.com/xhkzeroone/ArecaIME",
+      "stars": 21,
+      "license": "MIT",
+      "pushed_at": "2026-12-04T10:28:42Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Addon Fcitx5 lõi Bamboo tối ưu Wayland, tự chọn chế độ gõ không gạch chân theo app."
+    },
+    {
+      "id": "uvie-mac",
+      "name": "UVieMac",
+      "category": "ime",
+      "section": "macos",
+      "platforms": [
+        "macos"
+      ],
+      "mechanisms": [
+        "hook"
+      ],
+      "fork_of": null,
+      "repo": "uvie-project/uvie-mac",
+      "github_url": "https://github.com/uvie-project/uvie-mac",
+      "homepage": null,
+      "url": "https://github.com/uvie-project/uvie-mac",
+      "stars": 21,
+      "license": null,
+      "pushed_at": "2026-12-04T10:17:12Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "App macOS chính chủ của uvie-rs (cũ: UVieKey); nhấn Fn đổi Anh/Việt, có bản Win/Linux."
+    },
+    {
+      "id": "caffee",
+      "name": "Caffee",
+      "category": "ime",
+      "section": "macos",
+      "platforms": [
+        "macos"
+      ],
+      "mechanisms": [
+        "hook"
+      ],
+      "fork_of": null,
+      "repo": "khanhicetea/Caffee",
+      "github_url": "https://github.com/khanhicetea/Caffee",
+      "homepage": "https://caffee.khanhicetea.com/",
+      "url": "https://caffee.khanhicetea.com/",
+      "stars": 18,
+      "license": "GPL-3.0",
+      "pushed_at": "2026-11-27T04:45:38Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Bộ gõ macOS tối giản nhất, chỉ chạy được từ macOS 14 Sonoma trở lên."
+    },
+    {
+      "id": "84key",
+      "name": "84Key",
+      "category": "ime",
+      "section": "macos",
+      "platforms": [
+        "macos"
+      ],
+      "mechanisms": [
+        "hook"
+      ],
+      "fork_of": "openkey",
+      "repo": "nghialuong/84Key",
+      "github_url": "https://github.com/nghialuong/84Key",
+      "homepage": null,
+      "url": "https://github.com/nghialuong/84Key",
+      "stars": 16,
+      "license": "GPL-3.0",
+      "pushed_at": "2026-08-19T05:32:28Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Lõi OpenKey + giao diện SwiftUI cho macOS, tự nhận từ tiếng Anh và sửa lỗi Spotlight."
+    },
+    {
+      "id": "vimek",
+      "name": "VIMEK",
+      "category": "ime",
+      "section": "windows",
+      "platforms": [
+        "windows"
+      ],
+      "mechanisms": [
+        "hook"
+      ],
+      "fork_of": null,
+      "repo": "dinhgia2106/VIMEK",
+      "github_url": "https://github.com/dinhgia2106/VIMEK",
+      "homepage": "https://dinhgia2106.github.io/VIMEK/",
+      "url": "https://dinhgia2106.github.io/VIMEK/",
+      "stars": 16,
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "pushed_at": "2026-12-04T10:10:17Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Viết Rust cho Windows, hỗ trợ gõ không dấu gợi ý AI cục bộ và chế độ game; alpha."
+    },
+    {
+      "id": "bamboo-core",
+      "name": "bamboo-core",
+      "category": "library",
+      "section": "thu_vien",
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "mechanisms": [],
+      "fork_of": null,
+      "repo": "BambooEngine/bamboo-core",
+      "github_url": "https://github.com/BambooEngine/bamboo-core",
+      "homepage": null,
+      "url": "https://github.com/BambooEngine/bamboo-core",
+      "stars": 15,
+      "license": "MIT",
+      "pushed_at": "2024-09-16T13:19:19Z",
+      "archived": false,
+      "status": "inactive",
+      "status_emoji": "🔴",
+      "status_label_vi": "Ngưng",
+      "summary_vi": "Thư viện Go lõi của họ Bamboo (ibus-bamboo, fcitx5-bamboo, Areca IME, VNSnowKey)."
+    },
+    {
+      "id": "bogo-python",
+      "name": "BoGo",
+      "category": "library",
+      "section": "thu_vien",
+      "platforms": [
+        "linux"
+      ],
+      "mechanisms": [],
+      "fork_of": null,
+      "repo": "BoGoEngine/bogo-python",
+      "github_url": "https://github.com/BoGoEngine/bogo-python",
+      "homepage": null,
+      "url": "https://github.com/BoGoEngine/bogo-python",
+      "stars": 15,
+      "license": "GPL-3.0",
+      "pushed_at": "2014-08-10T05:39:58Z",
+      "archived": false,
+      "status": "inactive",
+      "status_emoji": "🔴",
+      "status_label_vi": "Ngưng",
+      "summary_vi": "Thư viện Python lập trình hàm để viết bộ gõ, ngừng phát triển từ 2014."
+    },
+    {
+      "id": "gotv",
+      "name": "GoTV",
+      "category": "ime",
+      "section": "da_nen",
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "mechanisms": [
+        "imkit",
+        "tsf",
+        "ibus",
+        "fcitx5"
+      ],
+      "fork_of": null,
+      "repo": "isthaison/gotv",
+      "github_url": "https://github.com/isthaison/gotv",
+      "homepage": "https://isthaison.github.io/gotv/",
+      "url": "https://isthaison.github.io/gotv/",
+      "stars": 13,
+      "license": "MIT",
+      "pushed_at": "2026-11-28T08:05:26Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Lõi C thuần cho IMKit, TSF và IBus/Fcitx5; có từ điển offline (khác GoTiengViet)."
+    },
+    {
+      "id": "dokey",
+      "name": "Dokey",
+      "category": "ime",
+      "section": "da_nen",
+      "platforms": [
+        "macos",
+        "windows"
+      ],
+      "mechanisms": [
+        "hook"
+      ],
+      "fork_of": null,
+      "repo": "dhtoan/Dokey",
+      "github_url": "https://github.com/dhtoan/Dokey",
+      "homepage": "https://dhtoan.github.io/Dokey/",
+      "url": "https://dhtoan.github.io/Dokey/",
+      "stars": 12,
+      "license": "other",
+      "pushed_at": "2026-11-03T10:23:41Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Lõi C++17 viết mới với từ điển 3.759 âm tiết; mã nguồn công khai, giấy phép đóng."
+    },
+    {
+      "id": "fcitx-bogo",
+      "name": "Fcitx BoGo",
+      "category": "ime",
+      "section": "linux",
+      "platforms": [
+        "linux"
+      ],
+      "mechanisms": [
+        "fcitx4"
+      ],
+      "fork_of": null,
+      "repo": "BoGoEngine/fcitx-bogo",
+      "github_url": "https://github.com/BoGoEngine/fcitx-bogo",
+      "homepage": null,
+      "url": "https://github.com/BoGoEngine/fcitx-bogo",
+      "stars": 12,
+      "license": "GPL-3.0-or-later",
+      "pushed_at": "2017-12-08T08:34:16Z",
+      "archived": false,
+      "status": "inactive",
+      "status_emoji": "🔴",
+      "status_label_vi": "Ngưng",
+      "summary_vi": "Cầu nối engine BoGo sang Fcitx, viết Python 2; ngừng phát triển từ 2017."
+    },
+    {
+      "id": "neokey",
+      "name": "Neokey",
+      "category": "ime",
+      "section": "windows",
+      "platforms": [
+        "windows"
+      ],
+      "mechanisms": [
+        "tsf"
+      ],
+      "fork_of": null,
+      "repo": "hoanglinh221191/vietnamese-tsf-ime",
+      "github_url": "https://github.com/hoanglinh221191/vietnamese-tsf-ime",
+      "homepage": null,
+      "url": "https://github.com/hoanglinh221191/vietnamese-tsf-ime",
+      "stars": 11,
+      "license": "MIT",
+      "pushed_at": "2026-12-01T03:12:08Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "IME TSF native cho Windows 10/11, gõ song ngữ Việt–Anh (giữ URL/code), gõ tắt động."
+    },
+    {
+      "id": "textvn",
+      "name": "TextVN",
+      "category": "ime",
+      "section": "da_nen",
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "mechanisms": [
+        "imkit",
+        "tsf",
+        "ibus",
+        "fcitx5"
+      ],
+      "fork_of": null,
+      "repo": "hunglinhpt/TextVN",
+      "github_url": "https://github.com/hunglinhpt/TextVN",
+      "homepage": null,
+      "url": "https://github.com/hunglinhpt/TextVN",
+      "stars": 11,
+      "license": "GPL-3.0-or-later",
+      "pushed_at": "2026-12-04T10:12:03Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Lõi Rust cho TSF, IMKit và IBus/Fcitx5; kèm dự đoán cụm từ, soát ngữ pháp offline."
+    },
+    {
+      "id": "tui-go",
+      "name": "Tui Gõ",
+      "category": "ime",
+      "section": "da_nen",
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "mechanisms": [
+        "imkit",
+        "ibus",
+        "fcitx5",
+        "hook"
+      ],
+      "fork_of": "unikey",
+      "repo": "captajn/TuiGoTiengViet",
+      "github_url": "https://github.com/captajn/TuiGoTiengViet",
+      "homepage": null,
+      "url": "https://github.com/captajn/TuiGoTiengViet",
+      "stars": 11,
+      "license": null,
+      "pushed_at": "2026-12-03T17:28:22Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Port lõi UniKey sang Go/Swift/Kotlin (IMKit, Fcitx5/IBus, portable); chưa có LICENSE."
+    },
+    {
+      "id": "bamboo-core-rs",
+      "name": "bamboo-core (Rust)",
+      "category": "library",
+      "section": "thu_vien",
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "mechanisms": [],
+      "fork_of": "bamboo-core",
+      "repo": "bamboo-vi/bamboo-core",
+      "github_url": "https://github.com/bamboo-vi/bamboo-core",
+      "homepage": null,
+      "url": "https://github.com/bamboo-vi/bamboo-core",
+      "stars": 10,
+      "license": "MIT",
+      "pushed_at": "2026-11-30T13:32:29Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Bản port sang Rust của bamboo-core (trên crates.io), dùng trong fcitx5-lilypad."
+    },
+    {
+      "id": "bamboomintkey",
+      "name": "BambooMintKey",
+      "category": "ime",
+      "section": "da_nen",
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "mechanisms": [
+        "tsf",
+        "fcitx5",
+        "imkit"
+      ],
+      "fork_of": null,
+      "repo": "thatislg/BambooMintKey",
+      "github_url": "https://github.com/thatislg/BambooMintKey",
+      "homepage": null,
+      "url": "https://github.com/thatislg/BambooMintKey",
+      "stars": 10,
+      "license": "MIT",
+      "pushed_at": "2026-12-03T07:53:28Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Viết F# và .NET 10 NativeAOT (TSF, Fcitx5, macOS), có gói Flatpak cho Steam Deck."
+    },
+    {
+      "id": "ibus-teni",
+      "name": "IBus Teni",
+      "category": "ime",
+      "section": "linux",
+      "platforms": [
+        "linux"
+      ],
+      "mechanisms": [
+        "ibus"
+      ],
+      "fork_of": null,
+      "repo": "teni-ime/ibus-teni",
+      "github_url": "https://github.com/teni-ime/ibus-teni",
+      "homepage": null,
+      "url": "https://github.com/teni-ime/ibus-teni",
+      "stars": 10,
+      "license": "GPL-3.0",
+      "pushed_at": "2020-04-10T16:13:38Z",
+      "archived": true,
+      "status": "archived",
+      "status_emoji": "📦",
+      "status_label_vi": "Lưu trữ",
+      "summary_vi": "Kiểu gõ Teni gộp Telex và VNI làm một, chỉ bảng mã Unicode, lưu trữ từ 2020."
+    },
+    {
+      "id": "viet-ime",
+      "name": "VietIME",
+      "category": "ime",
+      "section": "da_nen",
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "mechanisms": [
+        "hook"
+      ],
+      "fork_of": null,
+      "repo": "donamvn/viet-ime",
+      "github_url": "https://github.com/donamvn/viet-ime",
+      "homepage": null,
+      "url": "https://github.com/donamvn/viet-ime",
+      "stars": 10,
+      "license": null,
+      "pushed_at": "2026-02-28T14:24:21Z",
+      "archived": false,
+      "status": "slow",
+      "status_emoji": "🟡",
+      "status_label_vi": "Chậm",
+      "summary_vi": "Portable, không cần cài; bản mac/Linux có từ v1.0.8 nhưng còn thử nghiệm."
+    },
+    {
+      "id": "telebit",
+      "name": "Telebit",
+      "category": "ime",
+      "section": "linux",
+      "platforms": [
+        "linux"
+      ],
+      "mechanisms": [
+        "fcitx5"
+      ],
+      "fork_of": null,
+      "repo": "sonnam0904/telebit",
+      "github_url": "https://github.com/sonnam0904/telebit",
+      "homepage": "https://sonnam0904.github.io/telebit/",
+      "url": "https://sonnam0904.github.io/telebit/",
+      "stars": 8,
+      "license": "MIT",
+      "pushed_at": "2026-12-03T02:52:17Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Engine C++ thuần + addon Fcitx5 cho Linux, hỗ trợ Telex/VNI, đóng gói deb và rpm."
+    },
+    {
+      "id": "vi-ime",
+      "name": "VI-IME",
+      "category": "ime",
+      "section": "linux",
+      "platforms": [
+        "linux"
+      ],
+      "mechanisms": [
+        "wayland"
+      ],
+      "fork_of": null,
+      "repo": "nhanth87/vi-ime",
+      "github_url": "https://github.com/nhanth87/vi-ime",
+      "homepage": null,
+      "url": "https://github.com/nhanth87/vi-ime",
+      "stars": 8,
+      "license": "GPL-3.0-only",
+      "pushed_at": "2026-11-14T22:39:41Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "AppImage cho Wayland niri/Hyprland/Sway, dùng thuật toán NFD/C thay bảng tra vowel."
+    },
+    {
+      "id": "pinakey",
+      "name": "PinaKey",
+      "category": "ime",
+      "section": "linux",
+      "platforms": [
+        "linux"
+      ],
+      "mechanisms": [
+        "fcitx5"
+      ],
+      "fork_of": null,
+      "repo": "trananhtung/pinakey",
+      "github_url": "https://github.com/trananhtung/pinakey",
+      "homepage": "https://trananhtung.github.io/pinakey-web/",
+      "url": "https://trananhtung.github.io/pinakey-web/",
+      "stars": 7,
+      "license": null,
+      "pushed_at": "2026-10-31T07:03:04Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Lõi Rust thuần + addon C++ cho Fcitx5, gõ không gạch chân; repo chưa có giấy phép."
+    },
+    {
+      "id": "vnkey-macos",
+      "name": "VNKey",
+      "category": "ime",
+      "section": "macos",
+      "platforms": [
+        "macos"
+      ],
+      "mechanisms": [
+        "hook"
+      ],
+      "fork_of": null,
+      "repo": "hoquangthaiholy/vnkey",
+      "github_url": "https://github.com/hoquangthaiholy/vnkey",
+      "homepage": "https://hoquangthaiholy.github.io/vnkey/",
+      "url": "https://hoquangthaiholy.github.io/vnkey/",
+      "stars": 7,
+      "license": "GPL-3.0",
+      "pushed_at": "2026-11-30T04:57:41Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Viết thuần Swift cho macOS, gõ xen Việt–Anh, gạch chân soát lỗi và trợ lý câu AI."
+    },
+    {
+      "id": "vnsnowkey",
+      "name": "VNSnowKey",
+      "category": "ime",
+      "section": "linux",
+      "platforms": [
+        "linux"
+      ],
+      "mechanisms": [
+        "uinput",
+        "wayland",
+        "x11"
+      ],
+      "fork_of": null,
+      "repo": "hotantruyen/VNSnowKey",
+      "github_url": "https://github.com/hotantruyen/VNSnowKey",
+      "homepage": null,
+      "url": "https://github.com/hotantruyen/VNSnowKey",
+      "stars": 7,
+      "license": "GPL-3.0",
+      "pushed_at": "2026-11-30T14:31:07Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Gõ trực tiếp qua evdev/uinput + XKB 8-level dùng lõi Bamboo, không cần IBus/Fcitx."
+    },
+    {
+      "id": "codekey",
+      "name": "CodeKey",
+      "category": "ime",
+      "section": "linux",
+      "platforms": [
+        "linux"
+      ],
+      "mechanisms": [
+        "ibus",
+        "fcitx5"
+      ],
+      "fork_of": null,
+      "repo": "toilaai2212hp22-lgtm/codekeyvn",
+      "github_url": "https://github.com/toilaai2212hp22-lgtm/codekeyvn",
+      "homepage": null,
+      "url": "https://github.com/toilaai2212hp22-lgtm/codekeyvn",
+      "stars": 6,
+      "license": "MIT",
+      "pushed_at": "2026-07-19T14:30:07Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Viết Rust, chạy cả IBus lẫn Fcitx5, kèm CLI chuyển chữ dùng thẳng trong terminal."
+    },
+    {
+      "id": "fcitx5-lilypad",
+      "name": "Fcitx5 Lilypad",
+      "category": "ime",
+      "section": "linux",
+      "platforms": [
+        "linux"
+      ],
+      "mechanisms": [
+        "fcitx5"
+      ],
+      "fork_of": null,
+      "repo": "chiconcota/fcitx5-lilypad",
+      "github_url": "https://github.com/chiconcota/fcitx5-lilypad",
+      "homepage": null,
+      "url": "https://github.com/chiconcota/fcitx5-lilypad",
+      "stars": 6,
+      "license": "GPL-3.0",
+      "pushed_at": "2026-11-07T10:02:38Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Addon Fcitx5 dùng lõi Rust bamboo-core, tối ưu chống nuốt/lặp chữ trên Web/Electron."
+    },
+    {
+      "id": "oreokey",
+      "name": "OreoKey",
+      "category": "ime",
+      "section": "macos",
+      "platforms": [
+        "macos"
+      ],
+      "mechanisms": [
+        "hook"
+      ],
+      "fork_of": null,
+      "repo": "OreoSolutions/oreokey",
+      "github_url": "https://github.com/OreoSolutions/oreokey",
+      "homepage": "https://oreokey.vercel.app",
+      "url": "https://oreokey.vercel.app",
+      "stars": 6,
+      "license": "MIT",
+      "pushed_at": "2026-10-16T02:23:04Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Lõi Rust, giao diện Swift; chống dính/nháy chữ bằng Accessibility API theo từng app."
+    },
+    {
+      "id": "buttre",
+      "name": "buttre",
+      "category": "ime",
+      "section": "da_nen",
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "mechanisms": [
+        "tsf",
+        "imkit",
+        "ibus",
+        "fcitx5",
+        "wayland"
+      ],
+      "fork_of": null,
+      "repo": "dxsl-org/buttre",
+      "github_url": "https://github.com/dxsl-org/buttre",
+      "homepage": null,
+      "url": "https://github.com/dxsl-org/buttre",
+      "stars": 5,
+      "license": "GPL-3.0",
+      "pushed_at": "2026-12-03T11:06:24Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Viết Rust (TSF, IMKit, IBus/Fcitx5/Wayland); gõ thêm Chữ Nôm và chữ dân tộc."
+    },
+    {
+      "id": "vifastkey",
+      "name": "ViFastKey",
+      "category": "library",
+      "section": "thu_vien",
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "mechanisms": [],
+      "fork_of": null,
+      "repo": "vifast-oss/ViFastKey",
+      "github_url": "https://github.com/vifast-oss/ViFastKey",
+      "homepage": "https://key.vifast.org",
+      "url": "https://key.vifast.org",
+      "stars": 5,
+      "license": "MIT OR Apache-2.0",
+      "pushed_at": "2026-11-21T15:45:22Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Lõi xử lý dấu thuần (đặc tả Python + port Rust), có C ABI, WASM và bộ test chuẩn."
+    },
+    {
+      "id": "xvnkb",
+      "name": "xvnkb",
+      "category": "ime",
+      "section": "linux",
+      "platforms": [
+        "linux"
+      ],
+      "mechanisms": [
+        "x11"
+      ],
+      "fork_of": null,
+      "repo": "lamdao/xvnkb",
+      "github_url": "https://github.com/lamdao/xvnkb",
+      "homepage": null,
+      "url": "https://github.com/lamdao/xvnkb",
+      "stars": 5,
+      "license": "other",
+      "pushed_at": "2015-09-28T16:27:57Z",
+      "archived": false,
+      "status": "inactive",
+      "status_emoji": "🔴",
+      "status_label_vi": "Ngưng",
+      "summary_vi": "Bộ gõ X-Window cũ, ngừng phát triển từ 2015, giữ lại vì giá trị lịch sử."
+    },
+    {
+      "id": "bamboo-viet",
+      "name": "Bamboo Viet",
+      "category": "ime",
+      "section": "linux",
+      "platforms": [
+        "linux"
+      ],
+      "mechanisms": [
+        "ibus",
+        "fcitx5"
+      ],
+      "fork_of": "ibus-bamboo",
+      "repo": "ngkhhuy/bamboo-viet",
+      "github_url": "https://github.com/ngkhhuy/bamboo-viet",
+      "homepage": "https://ngkhhuy.github.io/bamboo-viet/",
+      "url": "https://ngkhhuy.github.io/bamboo-viet/",
+      "stars": 4,
+      "license": "GPL-3.0",
+      "pushed_at": "2026-08-25T06:18:12Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Kế thừa ibus-bamboo/ibus-lotus, chạy cả IBus lẫn Fcitx5, vá lỗi lặp từ Electron."
+    },
+    {
+      "id": "goviet",
+      "name": "GõViệt",
+      "category": "ime",
+      "section": "macos",
+      "platforms": [
+        "macos"
+      ],
+      "mechanisms": [
+        "hook"
+      ],
+      "fork_of": null,
+      "repo": "nguyenrot/goviet",
+      "github_url": "https://github.com/nguyenrot/goviet",
+      "homepage": "https://goviet.kynguyen.cc/",
+      "url": "https://goviet.kynguyen.cc/",
+      "stars": 4,
+      "license": "MIT",
+      "pushed_at": "2026-09-10T01:52:11Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Bộ gõ macOS kiểu UniKey: lõi Rust + vỏ Swift (CGEventTap), tự nhớ chế độ theo app."
+    },
+    {
+      "id": "libunikey",
+      "name": "libunikey",
+      "category": "library",
+      "section": "thu_vien",
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "mechanisms": [],
+      "fork_of": null,
+      "repo": "vn-input/libunikey",
+      "github_url": "https://github.com/vn-input/libunikey",
+      "homepage": null,
+      "url": "https://github.com/vn-input/libunikey",
+      "stars": 4,
+      "license": "LGPL-2.0-only",
+      "pushed_at": "2023-06-18T06:15:05Z",
+      "archived": false,
+      "status": "inactive",
+      "status_emoji": "🔴",
+      "status_label_vi": "Ngưng",
+      "summary_vi": "Thư viện C++ xử lý văn bản tiếng Việt, dựng trên ukengine của UniKey."
+    },
+    {
+      "id": "novakey",
+      "name": "NovaKey",
+      "category": "ime",
+      "section": "macos",
+      "platforms": [
+        "macos"
+      ],
+      "mechanisms": [
+        "hook"
+      ],
+      "fork_of": null,
+      "repo": "novapizza/novakey",
+      "github_url": "https://github.com/novapizza/novakey",
+      "homepage": null,
+      "url": "https://github.com/novapizza/novakey",
+      "stars": 4,
+      "license": "MIT",
+      "pushed_at": "2026-11-15T16:33:58Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Bộ gõ macOS siêu nhẹ (~228KB) viết Rust, chống hỏng dấu thanh URL, có gõ tắt."
+    },
+    {
+      "id": "typevn",
+      "name": "TypeVN",
+      "category": "ime",
+      "section": "linux",
+      "platforms": [
+        "linux"
+      ],
+      "mechanisms": [
+        "ibus"
+      ],
+      "fork_of": null,
+      "repo": "vithanhlam/TypeVN",
+      "github_url": "https://github.com/vithanhlam/TypeVN",
+      "homepage": null,
+      "url": "https://github.com/vithanhlam/TypeVN",
+      "stars": 4,
+      "license": "MIT",
+      "pushed_at": "2026-10-29T12:10:12Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Bộ gõ IBus cho Ubuntu/GNOME viết Rust kèm giao diện GTK4, giữ nguyên từ tiếng Anh."
+    },
+    {
+      "id": "dkey",
+      "name": "dKey",
+      "category": "ime",
+      "section": "macos",
+      "platforms": [
+        "macos"
+      ],
+      "mechanisms": [
+        "hook"
+      ],
+      "fork_of": null,
+      "repo": "ninhhaidang/dkey",
+      "github_url": "https://github.com/ninhhaidang/dkey",
+      "homepage": "https://dkey.ninhhaidang.com",
+      "url": "https://dkey.ninhhaidang.com",
+      "stars": 3,
+      "license": "MIT",
+      "pushed_at": "2026-12-03T03:02:07Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Bộ gõ macOS viết Swift siêu nhẹ (~2,6MB), kiểm thử hơn 293 nghìn trường hợp Telex/VNI."
+    },
+    {
+      "id": "goxvi",
+      "name": "Goxvi",
+      "category": "ime",
+      "section": "da_nen",
+      "platforms": [
+        "macos",
+        "windows"
+      ],
+      "mechanisms": [
+        "tsf",
+        "imkit"
+      ],
+      "fork_of": null,
+      "repo": "vivusk/goxvi",
+      "github_url": "https://github.com/vivusk/goxvi",
+      "homepage": "https://goxvi.com/",
+      "url": "https://goxvi.com/",
+      "stars": 3,
+      "license": "MIT",
+      "pushed_at": "2026-11-29T13:36:12Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Chung lõi C++20 cho Windows (TSF) và macOS (IMKit), không gạch chân, có gõ tắt."
+    },
+    {
+      "id": "nevikey",
+      "name": "Nevikey",
+      "category": "ime",
+      "section": "macos",
+      "platforms": [
+        "macos"
+      ],
+      "mechanisms": [
+        "hook"
+      ],
+      "fork_of": "vikey",
+      "repo": "Neteko/Nevikey",
+      "github_url": "https://github.com/Neteko/Nevikey",
+      "homepage": null,
+      "url": "https://github.com/Neteko/Nevikey",
+      "stars": 3,
+      "license": "GPL-3.0",
+      "pushed_at": "2026-11-29T07:39:12Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Fork từ Vikey cho macOS 26+ Apple Silicon, giữ chế độ V cố định và vá lỗi Spotlight."
+    },
+    {
+      "id": "skey-engine",
+      "name": "skey-engine",
+      "category": "library",
+      "section": "thu_vien",
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "mechanisms": [],
+      "fork_of": null,
+      "repo": "collyn/skey-engine",
+      "github_url": "https://github.com/collyn/skey-engine",
+      "homepage": null,
+      "url": "https://github.com/collyn/skey-engine",
+      "stars": 3,
+      "license": "GPL-3.0",
+      "pushed_at": "2026-10-25T04:32:07Z",
+      "archived": false,
+      "status": "active",
+      "status_emoji": "🟢",
+      "status_label_vi": "Hoạt động",
+      "summary_vi": "Thư viện Rust không trạng thái (~700 dòng, 10 hàm C FFI), làm lõi cho SKey."
+    },
+    {
+      "id": "evkey",
+      "name": "EVKey",
+      "category": "ime",
+      "section": "da_nen",
+      "platforms": [
+        "macos",
+        "windows"
+      ],
+      "mechanisms": [
+        "hook"
+      ],
+      "fork_of": null,
+      "repo": null,
+      "github_url": null,
+      "homepage": "https://evkeyvn.com",
+      "url": "https://evkeyvn.com",
+      "stars": null,
+      "license": null,
+      "pushed_at": null,
+      "archived": false,
+      "status": "no_repo",
+      "status_emoji": "⚫",
+      "status_label_vi": "Không rõ",
+      "summary_vi": "Không có mã nguồn công khai — repo chính chủ chỉ chứa trang web và updater."
+    },
+    {
+      "id": "gotiengviet",
+      "name": "GoTiengViet",
+      "category": "ime",
+      "section": "da_nen",
+      "platforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "mechanisms": [
+        "hook"
+      ],
+      "fork_of": null,
+      "repo": null,
+      "github_url": null,
+      "homepage": "https://www.trankynam.com/gotv",
+      "url": "https://www.trankynam.com/gotv",
+      "stars": null,
+      "license": null,
+      "pushed_at": null,
+      "archived": false,
+      "status": "no_repo",
+      "status_emoji": "⚫",
+      "status_label_vi": "Không rõ",
+      "summary_vi": "Có kiểm tra chính tả và gợi ý từ ghép; không có mã nguồn công khai."
+    },
+    {
+      "id": "unikey",
+      "name": "UniKey",
+      "category": "ime",
+      "section": "windows",
+      "platforms": [
+        "windows"
+      ],
+      "mechanisms": [
+        "hook"
+      ],
+      "fork_of": null,
+      "repo": null,
+      "github_url": null,
+      "homepage": "https://www.unikey.org",
+      "url": "https://www.unikey.org",
+      "stars": null,
+      "license": null,
+      "pushed_at": null,
+      "archived": false,
+      "status": "no_repo",
+      "status_emoji": "⚫",
+      "status_label_vi": "Không rõ",
+      "summary_vi": "Engine lõi nguồn mở GPL tải ở unikey.org/source.html, không có repo GitHub."
+    }
+  ]
+}

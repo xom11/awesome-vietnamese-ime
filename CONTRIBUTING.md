@@ -5,7 +5,7 @@ Không rành Git? [Mở issue](../../issues/new/choose) kèm tên bộ gõ và l
 
 ## Thêm hoặc sửa một bộ gõ
 
-Sửa `data/ime.json`. **Đừng sửa `README.md`** — file đó do `scripts/build.mjs`
+Sửa `data/ime.json`. **Đừng sửa `README.md`, `data/catalog.json` hay `llms.txt`** — các file đó do `scripts/build.mjs`
 sinh ra, mọi thay đổi tay sẽ bị ghi đè ở lần chạy tự động kế tiếp (và CI sẽ bắt
 được trước đó).
 
@@ -19,6 +19,7 @@ Một mục trông như sau:
   "trang_chu": "https://vidu.example",
   "nen_tang": ["macos", "windows"],
   "nhom": "bo_go",
+  "co_che": ["imkit", "tsf"],
   "ghi_chu": "Một câu nói rõ cái làm nó khác biệt"
 }
 ```
@@ -31,6 +32,8 @@ Một mục trông như sau:
 | `trang_chu` | không | URL `http(s)`; vắng thì liên kết trỏ về repo. `repo: null` thì **bắt buộc** |
 | `nen_tang` | có | tập con của `["macos", "windows", "linux"]` |
 | `nhom` | có | `"bo_go"` hoặc `"thu_vien"` |
+| `co_che` | không | chỉ cho `"bo_go"`; tập con của `["fcitx5", "ibus", "wayland", "uinput", "imkit", "tsf", "hook", "fcitx4", "x11"]` |
+| `fork_tu` | không | `id` của mục gốc trong `data/ime.json` nếu đây là bản fork hoặc kế thừa trực tiếp |
 | `ghi_chu` | có | một câu, tối đa 90 ký tự |
 | `giay_phep_ghi_tay` | không | chỉ khi GitHub API đọc sai/không đọc được giấy phép — xem dưới |
 
@@ -111,7 +114,7 @@ GITHUB_TOKEN=$(gh auth token) node scripts/build.mjs
 
 Không có token vẫn chạy được, nhưng hạn gọi API chỉ 60 lần/giờ nên dễ trượt.
 
-**Pull request chỉ cần chứa `data/ime.json`.** `README.md` và
-`data/.snapshot.json` do máy sinh lại sau khi merge — bạn không phải chạy build
+**Pull request chỉ cần chứa `data/ime.json`.** `README.md`, `data/catalog.json`,
+`llms.txt` và `data/.snapshot.json` do máy sinh lại sau khi merge — bạn không phải chạy build
 thật, và cũng không nên: số liệu ★ trôi từng giờ nên bản render của bạn sẽ khác
 bản của người review mà chẳng nói lên điều gì.
