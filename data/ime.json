@@ -5,9 +5,9 @@
       "ten": "Gõ Nhanh",
       "repo": "khaphanspace/gonhanh.org",
       "trang_chu": "https://gonhanh.org",
-      "nen_tang": ["macos"],
+      "nen_tang": ["macos", "linux"],
       "nhom": "bo_go",
-      "ghi_chu": "Bộ gõ macOS viết Rust, tối ưu <10ms độ trễ, tự nhớ chế độ gõ theo từng app."
+      "ghi_chu": "Lõi Rust, tối ưu <10ms độ trễ, nhớ chế độ theo app; bản Linux hiện ở dạng beta."
     },
     {
       "id": "xkey",
@@ -24,7 +24,7 @@
       "trang_chu": "https://phamhungtien.com/PHTV/",
       "nen_tang": ["macos"],
       "nhom": "bo_go",
-      "ghi_chu": "Bộ gõ macOS chú trọng riêng tư, xử lý cục bộ, đang mở rộng sang Windows/Linux."
+      "ghi_chu": "Bộ gõ macOS 14+ viết SwiftUI, xử lý cục bộ, bắt phím CGEventTap, tự cập nhật Sparkle."
     },
     {
       "id": "goxkey",
@@ -35,12 +35,12 @@
       "ghi_chu": "Bộ gõ macOS viết Rust, tối giản, không có tính năng nào ngoài gõ tiếng Việt."
     },
     {
-      "id": "uviekey",
-      "ten": "UVieKey",
-      "repo": "thuupx/UVieKey",
+      "id": "uvie-mac",
+      "ten": "UVieMac",
+      "repo": "uvie-project/uvie-mac",
       "nen_tang": ["macos"],
       "nhom": "bo_go",
-      "ghi_chu": "App macOS chính chủ của engine uvie-rs: nhấn Fn đổi Anh/Việt, có macro gõ tắt."
+      "ghi_chu": "App macOS chính chủ của uvie-rs (cũ: UVieKey); nhấn Fn đổi Anh/Việt, có bản Win/Linux."
     },
     {
       "id": "caffee",
@@ -65,7 +65,7 @@
       "repo": "dinhngtu/VietType",
       "nen_tang": ["windows"],
       "nhom": "bo_go",
-      "ghi_chu": "Bộ gõ Windows nguồn mở, minh bạch, không quảng cáo, có xác thực nguồn gốc build."
+      "ghi_chu": "Bộ gõ Windows nguồn mở có xác thực build (provenance), đã lưu trữ từ 2026-07."
     },
     {
       "id": "evkey",
@@ -119,20 +119,12 @@
       "ghi_chu": "Nhân Unikey cho Fcitx5; README ibus-bamboo khuyên chuyển sang nếu chạy Wayland."
     },
     {
-      "id": "ibus-lotus",
-      "ten": "IBus Lotus",
-      "repo": "LotusInputEngine/ibus-lotus",
-      "nen_tang": ["linux"],
-      "nhom": "bo_go",
-      "ghi_chu": "Fork tách rời ibus-bamboo để vá lỗi Wayland GNOME/KDE, nay đã ngừng."
-    },
-    {
       "id": "vmk",
       "ten": "VMK",
       "repo": "thanhpy2009/VMK",
       "nen_tang": ["linux"],
       "nhom": "bo_go",
-      "ghi_chu": "Dựng trên fcitx5-bamboo, thêm cơ chế không gạch chân kiểu UniKey; alpha, đã dừng."
+      "ghi_chu": "Dựng trên fcitx5-bamboo, thêm cơ chế không gạch chân kiểu UniKey; alpha, tạm dừng."
     },
     {
       "id": "vietc",
@@ -232,11 +224,11 @@
     {
       "id": "viettelex",
       "ten": "VietTelex",
-      "repo": "ptrinh/viettelex",
+      "repo": "ptrinh/VietTelex",
       "trang_chu": "https://viettelex.com",
-      "nen_tang": ["macos"],
+      "nen_tang": ["macos", "windows", "linux"],
       "nhom": "bo_go",
-      "ghi_chu": "Input method IMKit thật của macOS, không gạch chân, gõ được cả trong Terminal."
+      "ghi_chu": "IME native (IMKit/Windows/Linux) không gạch chân, giữ từ tiếng Anh, có app mobile."
     },
     {
       "id": "v7",
@@ -282,6 +274,262 @@
       "ghi_chu": "Cầu nối engine BoGo sang Fcitx, viết Python 2; ngừng phát triển từ 2017."
     },
     {
+      "id": "vikey",
+      "ten": "Vikey",
+      "repo": "tonyminibot/Vikey",
+      "trang_chu": "https://vikey.app",
+      "nen_tang": ["macos", "windows", "linux"],
+      "nhom": "bo_go",
+      "ghi_chu": "Fork từ OpenKey, tự chuyển Anh–Việt theo ngữ cảnh, bảo vệ từ khoá lập trình."
+    },
+    {
+      "id": "unikey-wayland",
+      "ten": "Unikey-Wayland",
+      "repo": "ubuntu2310fake/Unikey-Wayland",
+      "nen_tang": ["linux", "windows"],
+      "nhom": "bo_go",
+      "ghi_chu": "Lõi Bamboo + Qt 6; Linux chạy daemon độc lập kèm XKB, có thêm bản Windows."
+    },
+    {
+      "id": "vielotus-im",
+      "ten": "VieLotusIM",
+      "repo": "stevedat/VieLotus-IM",
+      "trang_chu": "https://stevedat.github.io/VieLotus-IM/",
+      "nen_tang": ["macos", "windows", "linux"],
+      "nhom": "bo_go",
+      "ghi_chu": "IME native (IMKit, TSF, IBus/Fcitx5) dùng Swift và C++20, hỗ trợ gõ song ngữ."
+    },
+    {
+      "id": "gotv",
+      "ten": "GoTV",
+      "repo": "isthaison/gotv",
+      "trang_chu": "https://isthaison.github.io/gotv/",
+      "nen_tang": ["macos", "windows", "linux"],
+      "nhom": "bo_go",
+      "ghi_chu": "Lõi C thuần cho IMKit, TSF và IBus/Fcitx5; có từ điển offline (khác GoTiengViet)."
+    },
+    {
+      "id": "dokey",
+      "ten": "Dokey",
+      "repo": "dhtoan/Dokey",
+      "trang_chu": "https://dhtoan.github.io/Dokey/",
+      "nen_tang": ["macos", "windows"],
+      "nhom": "bo_go",
+      "ghi_chu": "Lõi C++17 viết mới với từ điển 3.759 âm tiết; mã nguồn công khai, giấy phép đóng."
+    },
+    {
+      "id": "textvn",
+      "ten": "TextVN",
+      "repo": "hunglinhpt/TextVN",
+      "nen_tang": ["macos", "windows", "linux"],
+      "nhom": "bo_go",
+      "giay_phep_ghi_tay": "GPL-3.0-or-later",
+      "ghi_chu": "Lõi Rust cho TSF, IMKit và IBus/Fcitx5; kèm dự đoán cụm từ, soát ngữ pháp offline."
+    },
+    {
+      "id": "tui-go",
+      "ten": "Tui Gõ",
+      "repo": "captajn/TuiGoTiengViet",
+      "nen_tang": ["macos", "windows", "linux"],
+      "nhom": "bo_go",
+      "ghi_chu": "Port lõi UniKey sang Go/Swift/Kotlin (IMKit, Fcitx5/IBus, portable); chưa có LICENSE."
+    },
+    {
+      "id": "bamboomintkey",
+      "ten": "BambooMintKey",
+      "repo": "thatislg/BambooMintKey",
+      "nen_tang": ["macos", "windows", "linux"],
+      "nhom": "bo_go",
+      "giay_phep_ghi_tay": "MIT",
+      "ghi_chu": "Viết F# và .NET 10 NativeAOT (TSF, Fcitx5, macOS), có gói Flatpak cho Steam Deck."
+    },
+    {
+      "id": "buttre",
+      "ten": "buttre",
+      "repo": "dxsl-org/buttre",
+      "nen_tang": ["macos", "windows", "linux"],
+      "nhom": "bo_go",
+      "ghi_chu": "Viết Rust (TSF, IMKit, IBus/Fcitx5/Wayland); gõ thêm Chữ Nôm và chữ dân tộc."
+    },
+    {
+      "id": "goxvi",
+      "ten": "Goxvi",
+      "repo": "vivusk/goxvi",
+      "trang_chu": "https://goxvi.com/",
+      "nen_tang": ["macos", "windows"],
+      "nhom": "bo_go",
+      "ghi_chu": "Chung lõi C++20 cho Windows (TSF) và macOS (IMKit), không gạch chân, có gõ tắt."
+    },
+    {
+      "id": "ngosen",
+      "ten": "Ngó Sen",
+      "repo": "ngosen/ngosen",
+      "trang_chu": "https://ngosen.github.io",
+      "nen_tang": ["linux"],
+      "nhom": "bo_go",
+      "ghi_chu": "Fork từ fcitx5-lotus (cũ: LotusVibe), bỏ uinput server, có thêm bản IBus/Wayland."
+    },
+    {
+      "id": "fcitx5-bamboo",
+      "ten": "Fcitx5 Bamboo",
+      "repo": "fcitx/fcitx5-bamboo",
+      "nen_tang": ["linux"],
+      "nhom": "bo_go",
+      "giay_phep_ghi_tay": "LGPL-2.1-or-later",
+      "ghi_chu": "Addon Fcitx5 chính chủ dùng lõi bamboo-core (Go); là thượng nguồn của VMK."
+    },
+    {
+      "id": "fcitx-unikey",
+      "ten": "Fcitx Unikey",
+      "repo": "fcitx/fcitx-unikey",
+      "nen_tang": ["linux"],
+      "nhom": "bo_go",
+      "ghi_chu": "Bản Fcitx 4 tiền nhiệm của fcitx5-unikey, lưu trữ từ 2023 khi Fcitx 4 dừng hỗ trợ."
+    },
+    {
+      "id": "skey",
+      "ten": "SKey",
+      "repo": "collyn/skey",
+      "nen_tang": ["linux"],
+      "nhom": "bo_go",
+      "ghi_chu": "Lõi Rust (skey-engine) + Fcitx5/Qt6, tự chọn 5 chế độ xuất (uinput, libei, preedit)."
+    },
+    {
+      "id": "areca-ime",
+      "ten": "Areca IME",
+      "repo": "xhkzeroone/ArecaIME",
+      "nen_tang": ["linux"],
+      "nhom": "bo_go",
+      "ghi_chu": "Addon Fcitx5 lõi Bamboo tối ưu Wayland, tự chọn chế độ gõ không gạch chân theo app."
+    },
+    {
+      "id": "telebit",
+      "ten": "Telebit",
+      "repo": "sonnam0904/telebit",
+      "trang_chu": "https://sonnam0904.github.io/telebit/",
+      "nen_tang": ["linux"],
+      "nhom": "bo_go",
+      "ghi_chu": "Engine C++ thuần + addon Fcitx5 cho Linux, hỗ trợ Telex/VNI, đóng gói deb và rpm."
+    },
+    {
+      "id": "vnsnowkey",
+      "ten": "VNSnowKey",
+      "repo": "hotantruyen/VNSnowKey",
+      "nen_tang": ["linux"],
+      "nhom": "bo_go",
+      "ghi_chu": "Gõ trực tiếp qua evdev/uinput + XKB 8-level dùng lõi Bamboo, không cần IBus/Fcitx."
+    },
+    {
+      "id": "fcitx5-lilypad",
+      "ten": "Fcitx5 Lilypad",
+      "repo": "chiconcota/fcitx5-lilypad",
+      "nen_tang": ["linux"],
+      "nhom": "bo_go",
+      "ghi_chu": "Addon Fcitx5 dùng lõi Rust bamboo-core, tối ưu chống nuốt/lặp chữ trên Web/Electron."
+    },
+    {
+      "id": "bamboo-viet",
+      "ten": "Bamboo Viet",
+      "repo": "ngkhhuy/bamboo-viet",
+      "trang_chu": "https://ngkhhuy.github.io/bamboo-viet/",
+      "nen_tang": ["linux"],
+      "nhom": "bo_go",
+      "ghi_chu": "Kế thừa ibus-bamboo/ibus-lotus, chạy cả IBus lẫn Fcitx5, vá lỗi lặp từ Electron."
+    },
+    {
+      "id": "typevn",
+      "ten": "TypeVN",
+      "repo": "vithanhlam/TypeVN",
+      "nen_tang": ["linux"],
+      "nhom": "bo_go",
+      "ghi_chu": "Bộ gõ IBus cho Ubuntu/GNOME viết Rust kèm giao diện GTK4, giữ nguyên từ tiếng Anh."
+    },
+    {
+      "id": "mkey",
+      "ten": "MKey",
+      "repo": "maclifevn/mkey",
+      "nen_tang": ["macos"],
+      "nhom": "bo_go",
+      "ghi_chu": "Dựng lại giao diện SwiftUI từ lõi OpenKey cho macOS 14–26, tự hồi phục event tap."
+    },
+    {
+      "id": "84key",
+      "ten": "84Key",
+      "repo": "nghialuong/84Key",
+      "nen_tang": ["macos"],
+      "nhom": "bo_go",
+      "ghi_chu": "Lõi OpenKey + giao diện SwiftUI cho macOS, tự nhận từ tiếng Anh và sửa lỗi Spotlight."
+    },
+    {
+      "id": "vnkey-macos",
+      "ten": "VNKey",
+      "repo": "hoquangthaiholy/vnkey",
+      "trang_chu": "https://hoquangthaiholy.github.io/vnkey/",
+      "nen_tang": ["macos"],
+      "nhom": "bo_go",
+      "ghi_chu": "Viết thuần Swift cho macOS, gõ xen Việt–Anh, gạch chân soát lỗi và trợ lý câu AI."
+    },
+    {
+      "id": "goviet",
+      "ten": "GõViệt",
+      "repo": "nguyenrot/goviet",
+      "trang_chu": "https://goviet.kynguyen.cc/",
+      "nen_tang": ["macos"],
+      "nhom": "bo_go",
+      "ghi_chu": "Bộ gõ macOS kiểu UniKey: lõi Rust + vỏ Swift (CGEventTap), tự nhớ chế độ theo app."
+    },
+    {
+      "id": "novakey",
+      "ten": "NovaKey",
+      "repo": "novapizza/novakey",
+      "nen_tang": ["macos"],
+      "nhom": "bo_go",
+      "ghi_chu": "Bộ gõ macOS siêu nhẹ (~228KB) viết Rust, chống hỏng dấu thanh URL, có gõ tắt."
+    },
+    {
+      "id": "dkey",
+      "ten": "dKey",
+      "repo": "ninhhaidang/dkey",
+      "trang_chu": "https://dkey.ninhhaidang.com",
+      "nen_tang": ["macos"],
+      "nhom": "bo_go",
+      "ghi_chu": "Bộ gõ macOS viết Swift siêu nhẹ (~2,6MB), kiểm thử hơn 293 nghìn trường hợp Telex/VNI."
+    },
+    {
+      "id": "nevikey",
+      "ten": "Nevikey",
+      "repo": "Neteko/Nevikey",
+      "nen_tang": ["macos"],
+      "nhom": "bo_go",
+      "ghi_chu": "Fork từ Vikey cho macOS 26+ Apple Silicon, giữ chế độ V cố định và vá lỗi Spotlight."
+    },
+    {
+      "id": "fkey",
+      "ten": "FKey",
+      "repo": "miken90/fkey",
+      "nen_tang": ["windows"],
+      "nhom": "bo_go",
+      "ghi_chu": "Fork từ Gõ Nhanh cho Windows, bản portable ~11MB viết Rust, không cần cài đặt."
+    },
+    {
+      "id": "vimek",
+      "ten": "VIMEK",
+      "repo": "dinhgia2106/VIMEK",
+      "trang_chu": "https://dinhgia2106.github.io/VIMEK/",
+      "nen_tang": ["windows"],
+      "nhom": "bo_go",
+      "giay_phep_ghi_tay": "PolyForm-Noncommercial-1.0.0",
+      "ghi_chu": "Viết Rust cho Windows, hỗ trợ gõ không dấu gợi ý AI cục bộ và chế độ game; alpha."
+    },
+    {
+      "id": "neokey",
+      "ten": "Neokey",
+      "repo": "hoanglinh221191/vietnamese-tsf-ime",
+      "nen_tang": ["windows"],
+      "nhom": "bo_go",
+      "ghi_chu": "IME TSF native cho Windows 10/11, gõ song ngữ Việt–Anh (giữ URL/code), gõ tắt động."
+    },
+    {
       "id": "vi-rs",
       "ten": "vi-rs",
       "repo": "ZeroX-DG/vi-rs",
@@ -292,7 +540,7 @@
     {
       "id": "uvie-rs",
       "ten": "uvie-rs",
-      "repo": "thuupx/uvie-rs",
+      "repo": "uvie-project/uvie-rs",
       "nen_tang": ["linux", "macos", "windows"],
       "nhom": "thu_vien",
       "giay_phep_ghi_tay": "MIT OR Apache-2.0",
@@ -322,11 +570,45 @@
       "nhom": "thu_vien",
       "giay_phep_ghi_tay": "LGPL-2.0-only",
       "ghi_chu": "Thư viện C++ xử lý văn bản tiếng Việt, dựng trên ukengine của UniKey."
+    },
+    {
+      "id": "bamboo-core",
+      "ten": "bamboo-core",
+      "repo": "BambooEngine/bamboo-core",
+      "nen_tang": ["linux", "macos", "windows"],
+      "nhom": "thu_vien",
+      "ghi_chu": "Thư viện Go lõi của họ Bamboo (ibus-bamboo, fcitx5-bamboo, Areca IME, VNSnowKey)."
+    },
+    {
+      "id": "bamboo-core-rs",
+      "ten": "bamboo-core (Rust)",
+      "repo": "bamboo-vi/bamboo-core",
+      "nen_tang": ["linux", "macos", "windows"],
+      "nhom": "thu_vien",
+      "ghi_chu": "Bản port sang Rust của bamboo-core (trên crates.io), dùng trong fcitx5-lilypad."
+    },
+    {
+      "id": "vifastkey",
+      "ten": "ViFastKey",
+      "repo": "vifast-oss/ViFastKey",
+      "trang_chu": "https://key.vifast.org",
+      "nen_tang": ["linux", "macos", "windows"],
+      "nhom": "thu_vien",
+      "giay_phep_ghi_tay": "MIT OR Apache-2.0",
+      "ghi_chu": "Lõi xử lý dấu thuần (đặc tả Python + port Rust), có C ABI, WASM và bộ test chuẩn."
+    },
+    {
+      "id": "skey-engine",
+      "ten": "skey-engine",
+      "repo": "collyn/skey-engine",
+      "nen_tang": ["linux", "macos", "windows"],
+      "nhom": "thu_vien",
+      "ghi_chu": "Thư viện Rust không trạng thái (~700 dòng, 10 hàm C FFI), làm lõi cho SKey."
     }
   ],
   "chon_nhanh": {
-    "macos": ["gonhanh", "xkey"],
-    "windows": ["vkey", "viettype", "unikey"],
-    "linux": ["fcitx5-lotus", "ibus-bamboo", "vnkey"]
+    "macos": ["gonhanh", "xkey", "vikey"],
+    "windows": ["vkey", "viettelex", "unikey"],
+    "linux": ["fcitx5-lotus", "ngosen", "ibus-bamboo"]
   }
 }
