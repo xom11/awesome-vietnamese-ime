@@ -2,7 +2,7 @@
 
 > Curated directory of desktop Vietnamese input methods (macOS, Windows, Linux) and libraries/engines, updated weekly from GitHub API.
 
-Updated: 2026-12-04
+Updated: 2026-12-07
 Web UI: https://xom11.github.io/awesome-vietnamese-ime/
 Catalog JSON: https://xom11.github.io/awesome-vietnamese-ime/catalog.json (repo: data/catalog.json)
 LLMs index: https://xom11.github.io/awesome-vietnamese-ime/llms.txt (repo: llms.txt)
@@ -12,51 +12,51 @@ Source data: data/ime.json
 ## Quick Picks
 
 - macos: Gõ Nhanh [gonhanh] (active, 787★, https://gonhanh.org); XKey [xkey] (active, 556★, https://github.com/xmannv/xkey); Vikey [vikey] (active, 308★, https://vikey.app)
-- windows: VKey [vkey] (active, 182★, https://github.com/phatMT97/VKey); VietTelex [viettelex] (active, 109★, https://viettelex.com); UniKey [unikey] (no_repo, no-repo, https://www.unikey.org)
-- linux: Fcitx5 Lotus [fcitx5-lotus] (active, 577★, https://lotusinputmethod.github.io/); Ngó Sen [ngosen] (active, 104★, https://ngosen.github.io); IBus Bamboo [ibus-bamboo] (active, 1515★, https://github.com/BambooEngine/ibus-bamboo)
+- windows: VKey [vkey] (active, 181★, https://github.com/phatMT97/VKey); VietTelex [viettelex] (active, 109★, https://viettelex.com); UniKey [unikey] (no_repo, no-repo, https://www.unikey.org)
+- linux: Fcitx5 Lotus [fcitx5-lotus] (active, 582★, https://lotusinputmethod.github.io/); Ngó Sen [ngosen] (active, 108★, https://ngosen.github.io); IBus Bamboo [ibus-bamboo] (active, 1514★, https://github.com/BambooEngine/ibus-bamboo)
 
 ## Active & Maintained Desktop IMEs (55)
 
-- IBus Bamboo [id:ibus-bamboo] | linux | mech:ibus | active (2026-07) | 1515★ | lic:GPL-3.0 | https://github.com/BambooEngine/ibus-bamboo — Bộ gõ IBus nhiều sao nhất Linux, nhưng tác giả tự nhận dự án đã đình trệ.
+- IBus Bamboo [id:ibus-bamboo] | linux | mech:ibus | active (2026-07) | 1514★ | lic:GPL-3.0 | https://github.com/BambooEngine/ibus-bamboo — Bộ gõ IBus nhiều sao nhất Linux, nhưng tác giả tự nhận dự án đã đình trệ.
 - OpenKey [id:openkey] | macos,windows | mech:hook | active (2026-06) | 982★ | lic:GPL-3.0 | https://open-key.org | https://github.com/tuyenvm/OpenKey — Phổ biến nhất trên macOS, dùng kỹ thuật Backspace; bản cuối 2.0.5 từ 2022.
 - Gõ Nhanh [id:gonhanh] | macos,linux | mech:hook+fcitx5 | active (2026-12) | 787★ | lic:BSD-3-Clause | https://gonhanh.org | https://github.com/khaphanspace/gonhanh.org — Lõi Rust, tối ưu <10ms độ trễ, nhớ chế độ theo app; bản Linux hiện ở dạng beta.
-- Fcitx5 Lotus [id:fcitx5-lotus] | linux | mech:fcitx5+uinput+wayland | fork_of:vmk | active (2026-12) | 577★ | lic:GPL-3.0 | https://lotusinputmethod.github.io/ | https://github.com/LotusInputMethod/fcitx5-lotus — Fork từ VMK, gõ không để lại gạch chân preedit, hiện là bản Fcitx5 sống nhất.
+- Fcitx5 Lotus [id:fcitx5-lotus] | linux | mech:fcitx5+uinput+wayland | fork_of:vmk | active (2026-12) | 582★ | lic:GPL-3.0 | https://lotusinputmethod.github.io/ | https://github.com/LotusInputMethod/fcitx5-lotus — Fork từ VMK, gõ không để lại gạch chân preedit, hiện là bản Fcitx5 sống nhất.
 - XKey [id:xkey] | macos | mech:hook+imkit | active (2026-12) | 556★ | lic:MIT | https://github.com/xmannv/xkey — Bộ gõ macOS viết Swift, nhiều tính năng: macro, từ điển, dịch nhanh 30+ ngôn ngữ.
 - Vikey [id:vikey] | macos,windows,linux | mech:hook+ibus | fork_of:openkey | active (2026-12) | 308★ | lic:GPL-3.0 | https://vikey.app | https://github.com/tonyminibot/Vikey — Fork từ OpenKey, tự chuyển Anh–Việt theo ngữ cảnh, bảo vệ từ khoá lập trình.
-- Gõkey [id:goxkey] | macos | mech:hook | active (2026-09) | 280★ | lic:BSD-3-Clause | https://github.com/huytd/goxkey — Bộ gõ macOS viết Rust, tối giản, không có tính năng nào ngoài gõ tiếng Việt.
-- VKey [id:vkey] | windows | mech:hook | active (2026-12) | 182★ | lic:GPL-3.0 | https://github.com/phatMT97/VKey — Bộ gõ Windows nguồn mở, build có ký số qua SignPath, cập nhật rất đều.
+- Gõkey [id:goxkey] | macos | mech:hook | active (2026-09) | 278★ | lic:BSD-3-Clause | https://github.com/huytd/goxkey — Bộ gõ macOS viết Rust, tối giản, không có tính năng nào ngoài gõ tiếng Việt.
+- VKey [id:vkey] | windows | mech:hook | active (2026-12) | 181★ | lic:GPL-3.0 | https://github.com/phatMT97/VKey — Bộ gõ Windows nguồn mở, build có ký số qua SignPath, cập nhật rất đều.
 - PHTV [id:phtv] | macos | mech:hook | active (2026-12) | 176★ | lic:AGPL-3.0 | https://phamhungtien.com/PHTV/ | https://github.com/PhamHungTien/PHTV — Bộ gõ macOS 14+ viết SwiftUI, xử lý cục bộ, bắt phím CGEventTap, tự cập nhật Sparkle.
 - IBus Unikey [id:ibus-unikey] | linux | mech:ibus | fork_of:unikey | slow (2025-07) | 147★ | lic:GPL-3.0 | https://github.com/vn-input/ibus-unikey — Nhân Unikey chạy trên IBus, có trước fcitx5-unikey; README báo đã ngừng hỗ trợ.
 - Fcitx5 Unikey [id:fcitx5-unikey] | linux | mech:fcitx5 | fork_of:unikey | active (2026-11) | 134★ | lic:GPL-2.0-or-later | https://github.com/fcitx/fcitx5-unikey — Nhân Unikey cho Fcitx5; README ibus-bamboo khuyên chuyển sang nếu chạy Wayland.
 - VietTelex [id:viettelex] | macos,windows,linux | mech:imkit+tsf+ibus+fcitx5 | active (2026-12) | 109★ | lic:MIT | https://viettelex.com | https://github.com/ptrinh/VietTelex — IME native (IMKit/Windows/Linux) không gạch chân, giữ từ tiếng Anh, có app mobile.
-- Ngó Sen [id:ngosen] | linux | mech:fcitx5+ibus+wayland | fork_of:fcitx5-lotus | active (2026-12) | 104★ | lic:GPL-3.0 | https://ngosen.github.io | https://github.com/ngosen/ngosen — Fork từ fcitx5-lotus (cũ: LotusVibe), bỏ uinput server, có thêm bản IBus/Wayland.
-- v7 [id:v7] | macos | slow (2025-05) | 104★ | lic:Apache-2.0 | https://github.com/ducngg/v7 — Kiểu gõ dự đoán từ phụ âm đầu và dấu (bài IJCAI 2025); app PyQt5, đóng gói macOS.
+- Ngó Sen [id:ngosen] | linux | mech:fcitx5+ibus+wayland | fork_of:fcitx5-lotus | active (2026-12) | 108★ | lic:GPL-3.0 | https://ngosen.github.io | https://github.com/ngosen/ngosen — Fork từ fcitx5-lotus (cũ: LotusVibe), bỏ uinput server, có thêm bản IBus/Wayland.
 - VnKey [id:vnkey] | macos,windows,linux | mech:imkit+hook+fcitx5+ibus | slow (2026-04) | 104★ | lic:GPL-3.0 | https://vnkey.app | https://github.com/marixdev/vnkey — Viết Rust, đóng gói sẵn cho cả Fcitx5, IBus, deb/rpm/nixos.
+- v7 [id:v7] | macos | slow (2025-05) | 103★ | lic:Apache-2.0 | https://github.com/ducngg/v7 — Kiểu gõ dự đoán từ phụ âm đầu và dấu (bài IJCAI 2025); app PyQt5, đóng gói macOS.
 - VMK [id:vmk] | linux | mech:fcitx5 | fork_of:fcitx5-bamboo | active (2026-09) | 103★ | lic:GPL-3.0 | https://github.com/thanhpy2009/VMK — Dựng trên fcitx5-bamboo, thêm cơ chế không gạch chân kiểu UniKey; alpha, tạm dừng.
 - Unikey-Wayland [id:unikey-wayland] | windows,linux | mech:uinput+hook | active (2026-10) | 99★ | lic:GPL-3.0 | https://github.com/ubuntu2310fake/Unikey-Wayland — Lõi Bamboo + Qt 6; Linux chạy daemon độc lập kèm XKB, có thêm bản Windows.
 - Fcitx5 Bamboo [id:fcitx5-bamboo] | linux | mech:fcitx5 | active (2026-09) | 77★ | lic:LGPL-2.1-or-later | https://github.com/fcitx/fcitx5-bamboo — Addon Fcitx5 chính chủ dùng lõi bamboo-core (Go); là thượng nguồn của VMK.
-- Viet+ [id:vietc] | linux | mech:uinput+wayland | active (2026-11) | 62★ | lic:MIT | https://github.com/vndangkhoa/vietc — Gõ Linux qua uinput trực tiếp, không qua khung IBus/Fcitx, còn thử nghiệm.
-- Funput [id:funput] | macos,windows,linux | mech:fcitx5+ibus | active (2026-12) | 59★ | lic:MIT | https://funput.app | https://github.com/Funput/Funput — Dùng chung một lõi cho mọi nền tảng, có cả bàn phím iOS/Android riêng.
-- MKey [id:mkey] | macos | mech:hook | fork_of:openkey | active (2026-11) | 50★ | lic:GPL-3.0 | https://github.com/maclifevn/mkey — Dựng lại giao diện SwiftUI từ lõi OpenKey cho macOS 14–26, tự hồi phục event tap.
+- Funput [id:funput] | macos,windows,linux | mech:fcitx5+ibus | active (2026-12) | 61★ | lic:MIT | https://funput.app | https://github.com/Funput/Funput — Dùng chung một lõi cho mọi nền tảng, có cả bàn phím iOS/Android riêng.
+- Viet+ [id:vietc] | linux | mech:uinput+wayland | active (2026-11) | 61★ | lic:MIT | https://github.com/vndangkhoa/vietc — Gõ Linux qua uinput trực tiếp, không qua khung IBus/Fcitx, còn thử nghiệm.
+- MKey [id:mkey] | macos | mech:hook | fork_of:openkey | active (2026-12) | 50★ | lic:GPL-3.0 | https://github.com/maclifevn/mkey — Dựng lại giao diện SwiftUI từ lõi OpenKey cho macOS 14–26, tự hồi phục event tap.
 - VieLotusIM [id:vielotus-im] | macos,windows,linux | mech:imkit+tsf+ibus+fcitx5 | active (2026-12) | 31★ | lic:GPL-3.0 | https://stevedat.github.io/VieLotus-IM/ | https://github.com/stevedat/VieLotus-IM — IME native (IMKit, TSF, IBus/Fcitx5) dùng Swift và C++20, hỗ trợ gõ song ngữ.
 - SKey [id:skey] | linux | mech:fcitx5+uinput+wayland | active (2026-12) | 30★ | lic:GPL-3.0 | https://github.com/collyn/skey — Lõi Rust (skey-engine) + Fcitx5/Qt6, tự chọn 5 chế độ xuất (uinput, libei, preedit).
 - FKey [id:fkey] | windows | mech:hook | fork_of:gonhanh | active (2026-10) | 26★ | lic:BSD-3-Clause | https://github.com/miken90/fkey — Fork từ Gõ Nhanh cho Windows, bản portable ~11MB viết Rust, không cần cài đặt.
 - Areca IME [id:areca-ime] | linux | mech:fcitx5+uinput | active (2026-12) | 21★ | lic:MIT | https://github.com/xhkzeroone/ArecaIME — Addon Fcitx5 lõi Bamboo tối ưu Wayland, tự chọn chế độ gõ không gạch chân theo app.
 - UVieMac [id:uvie-mac] | macos | mech:hook | active (2026-12) | 21★ | lic:unspecified | https://github.com/uvie-project/uvie-mac — App macOS chính chủ của uvie-rs (cũ: UVieKey); nhấn Fn đổi Anh/Việt, có bản Win/Linux.
-- Caffee [id:caffee] | macos | mech:hook | active (2026-11) | 18★ | lic:GPL-3.0 | https://caffee.khanhicetea.com/ | https://github.com/khanhicetea/Caffee — Bộ gõ macOS tối giản nhất, chỉ chạy được từ macOS 14 Sonoma trở lên.
+- VIMEK [id:vimek] | windows | mech:hook | active (2026-12) | 18★ | lic:PolyForm-Noncommercial-1.0.0 | https://dinhgia2106.github.io/VIMEK/ | https://github.com/dinhgia2106/VIMEK — Viết Rust cho Windows, hỗ trợ gõ không dấu gợi ý AI cục bộ và chế độ game; alpha.
+- Caffee [id:caffee] | macos | mech:hook | active (2026-11) | 17★ | lic:GPL-3.0 | https://caffee.khanhicetea.com/ | https://github.com/khanhicetea/Caffee — Bộ gõ macOS tối giản nhất, chỉ chạy được từ macOS 14 Sonoma trở lên.
 - 84Key [id:84key] | macos | mech:hook | fork_of:openkey | active (2026-08) | 16★ | lic:GPL-3.0 | https://github.com/nghialuong/84Key — Lõi OpenKey + giao diện SwiftUI cho macOS, tự nhận từ tiếng Anh và sửa lỗi Spotlight.
-- VIMEK [id:vimek] | windows | mech:hook | active (2026-12) | 16★ | lic:PolyForm-Noncommercial-1.0.0 | https://dinhgia2106.github.io/VIMEK/ | https://github.com/dinhgia2106/VIMEK — Viết Rust cho Windows, hỗ trợ gõ không dấu gợi ý AI cục bộ và chế độ game; alpha.
-- GoTV [id:gotv] | macos,windows,linux | mech:imkit+tsf+ibus+fcitx5 | active (2026-11) | 13★ | lic:MIT | https://isthaison.github.io/gotv/ | https://github.com/isthaison/gotv — Lõi C thuần cho IMKit, TSF và IBus/Fcitx5; có từ điển offline (khác GoTiengViet).
+- GoTV [id:gotv] | macos,windows,linux | mech:imkit+tsf+ibus+fcitx5 | active (2026-12) | 13★ | lic:MIT | https://isthaison.github.io/gotv/ | https://github.com/isthaison/gotv — Lõi C thuần cho IMKit, TSF và IBus/Fcitx5; có từ điển offline (khác GoTiengViet).
 - Dokey [id:dokey] | macos,windows | mech:hook | active (2026-11) | 12★ | lic:other | https://dhtoan.github.io/Dokey/ | https://github.com/dhtoan/Dokey — Lõi C++17 viết mới với từ điển 3.759 âm tiết; mã nguồn công khai, giấy phép đóng.
+- TextVN [id:textvn] | macos,windows,linux | mech:imkit+tsf+ibus+fcitx5 | active (2026-12) | 12★ | lic:GPL-3.0-or-later | https://github.com/hunglinhpt/TextVN — Lõi Rust cho TSF, IMKit và IBus/Fcitx5; kèm dự đoán cụm từ, soát ngữ pháp offline.
 - Neokey [id:neokey] | windows | mech:tsf | active (2026-12) | 11★ | lic:MIT | https://github.com/hoanglinh221191/vietnamese-tsf-ime — IME TSF native cho Windows 10/11, gõ song ngữ Việt–Anh (giữ URL/code), gõ tắt động.
-- TextVN [id:textvn] | macos,windows,linux | mech:imkit+tsf+ibus+fcitx5 | active (2026-12) | 11★ | lic:GPL-3.0-or-later | https://github.com/hunglinhpt/TextVN — Lõi Rust cho TSF, IMKit và IBus/Fcitx5; kèm dự đoán cụm từ, soát ngữ pháp offline.
 - Tui Gõ [id:tui-go] | macos,windows,linux | mech:imkit+ibus+fcitx5+hook | fork_of:unikey | active (2026-12) | 11★ | lic:unspecified | https://github.com/captajn/TuiGoTiengViet — Port lõi UniKey sang Go/Swift/Kotlin (IMKit, Fcitx5/IBus, portable); chưa có LICENSE.
 - BambooMintKey [id:bamboomintkey] | macos,windows,linux | mech:tsf+fcitx5+imkit | active (2026-12) | 10★ | lic:MIT | https://github.com/thatislg/BambooMintKey — Viết F# và .NET 10 NativeAOT (TSF, Fcitx5, macOS), có gói Flatpak cho Steam Deck.
 - VietIME [id:viet-ime] | macos,windows,linux | mech:hook | slow (2026-02) | 10★ | lic:unspecified | https://github.com/donamvn/viet-ime — Portable, không cần cài; bản mac/Linux có từ v1.0.8 nhưng còn thử nghiệm.
 - Telebit [id:telebit] | linux | mech:fcitx5 | active (2026-12) | 8★ | lic:MIT | https://sonnam0904.github.io/telebit/ | https://github.com/sonnam0904/telebit — Engine C++ thuần + addon Fcitx5 cho Linux, hỗ trợ Telex/VNI, đóng gói deb và rpm.
 - VI-IME [id:vi-ime] | linux | mech:wayland | active (2026-11) | 8★ | lic:GPL-3.0-only | https://github.com/nhanth87/vi-ime — AppImage cho Wayland niri/Hyprland/Sway, dùng thuật toán NFD/C thay bảng tra vowel.
+- VNKey [id:vnkey-macos] | macos | mech:hook | active (2026-12) | 8★ | lic:GPL-3.0 | https://hoquangthaiholy.github.io/vnkey/ | https://github.com/hoquangthaiholy/vnkey — Viết thuần Swift cho macOS, gõ xen Việt–Anh, gạch chân soát lỗi và trợ lý câu AI.
 - PinaKey [id:pinakey] | linux | mech:fcitx5 | active (2026-10) | 7★ | lic:unspecified | https://trananhtung.github.io/pinakey-web/ | https://github.com/trananhtung/pinakey — Lõi Rust thuần + addon C++ cho Fcitx5, gõ không gạch chân; repo chưa có giấy phép.
-- VNKey [id:vnkey-macos] | macos | mech:hook | active (2026-11) | 7★ | lic:GPL-3.0 | https://hoquangthaiholy.github.io/vnkey/ | https://github.com/hoquangthaiholy/vnkey — Viết thuần Swift cho macOS, gõ xen Việt–Anh, gạch chân soát lỗi và trợ lý câu AI.
 - VNSnowKey [id:vnsnowkey] | linux | mech:uinput+wayland+x11 | active (2026-11) | 7★ | lic:GPL-3.0 | https://github.com/hotantruyen/VNSnowKey — Gõ trực tiếp qua evdev/uinput + XKB 8-level dùng lõi Bamboo, không cần IBus/Fcitx.
 - CodeKey [id:codekey] | linux | mech:ibus+fcitx5 | active (2026-07) | 6★ | lic:MIT | https://github.com/toilaai2212hp22-lgtm/codekeyvn — Viết Rust, chạy cả IBus lẫn Fcitx5, kèm CLI chuyển chữ dùng thẳng trong terminal.
 - Fcitx5 Lilypad [id:fcitx5-lilypad] | linux | mech:fcitx5 | active (2026-11) | 6★ | lic:GPL-3.0 | https://github.com/chiconcota/fcitx5-lilypad — Addon Fcitx5 dùng lõi Rust bamboo-core, tối ưu chống nuốt/lặp chữ trên Web/Electron.
@@ -78,7 +78,7 @@ Source data: data/ime.json
 - IBus BoGo [id:ibus-bogo] | linux | mech:ibus | archived (2017-10) | 92★ | lic:GPL-3.0 | https://github.com/BoGoEngine/ibus-bogo — Bộ gõ IBus của engine BoGo, ngưng 2017; cần Qt4 nên không cài được nữa.
 - NAKL [id:nakl] | macos | inactive (2021-07) | 86★ | lic:GPL-3.0 | https://github.com/huyphan/NAKL — Bộ gõ macOS cũ, dùng lại thuật toán và bảng phím của xvnkb; ngừng từ 2021.
 - Fcitx Unikey [id:fcitx-unikey] | linux | mech:fcitx4 | fork_of:unikey | archived (2023-04) | 53★ | lic:GPL-3.0 | https://github.com/fcitx/fcitx-unikey — Bản Fcitx 4 tiền nhiệm của fcitx5-unikey, lưu trữ từ 2023 khi Fcitx 4 dừng hỗ trợ.
-- VietType [id:viettype] | windows | mech:tsf | archived (2026-07) | 53★ | lic:GPL-3.0 | https://github.com/dinhngtu/VietType — Bộ gõ Windows nguồn mở có xác thực build (provenance), đã lưu trữ từ 2026-07.
+- VietType [id:viettype] | windows | mech:tsf | archived (2026-07) | 51★ | lic:GPL-3.0 | https://github.com/dinhngtu/VietType — Bộ gõ Windows nguồn mở có xác thực build (provenance), đã lưu trữ từ 2026-07.
 - Fcitx BoGo [id:fcitx-bogo] | linux | mech:fcitx4 | inactive (2017-12) | 12★ | lic:GPL-3.0-or-later | https://github.com/BoGoEngine/fcitx-bogo — Cầu nối engine BoGo sang Fcitx, viết Python 2; ngừng phát triển từ 2017.
 - IBus Teni [id:ibus-teni] | linux | mech:ibus | archived (2020-04) | 10★ | lic:GPL-3.0 | https://github.com/teni-ime/ibus-teni — Kiểu gõ Teni gộp Telex và VNI làm một, chỉ bảng mã Unicode, lưu trữ từ 2020.
 - xvnkb [id:xvnkb] | linux | mech:x11 | inactive (2015-09) | 5★ | lic:other | https://github.com/lamdao/xvnkb — Bộ gõ X-Window cũ, ngừng phát triển từ 2015, giữ lại vì giá trị lịch sử.
@@ -90,7 +90,7 @@ Source data: data/ime.json
 - uvie-rs [id:uvie-rs] | macos,windows,linux | active (2026-12) | 24★ | lic:MIT OR Apache-2.0 | https://github.com/uvie-project/uvie-rs — Thư viện Rust no_std/no-alloc, tối ưu độ trễ dưới micro-giây mỗi phím gõ.
 - bamboo-core [id:bamboo-core] | macos,windows,linux | inactive (2024-09) | 15★ | lic:MIT | https://github.com/BambooEngine/bamboo-core — Thư viện Go lõi của họ Bamboo (ibus-bamboo, fcitx5-bamboo, Areca IME, VNSnowKey).
 - BoGo [id:bogo-python] | linux | inactive (2014-08) | 15★ | lic:GPL-3.0 | https://github.com/BoGoEngine/bogo-python — Thư viện Python lập trình hàm để viết bộ gõ, ngừng phát triển từ 2014.
-- bamboo-core (Rust) [id:bamboo-core-rs] | macos,windows,linux | fork_of:bamboo-core | active (2026-11) | 10★ | lic:MIT | https://github.com/bamboo-vi/bamboo-core — Bản port sang Rust của bamboo-core (trên crates.io), dùng trong fcitx5-lilypad.
-- ViFastKey [id:vifastkey] | macos,windows,linux | active (2026-11) | 5★ | lic:MIT OR Apache-2.0 | https://key.vifast.org | https://github.com/vifast-oss/ViFastKey — Lõi xử lý dấu thuần (đặc tả Python + port Rust), có C ABI, WASM và bộ test chuẩn.
+- bamboo-core (Rust) [id:bamboo-core-rs] | macos,windows,linux | fork_of:bamboo-core | active (2026-12) | 10★ | lic:MIT | https://github.com/bamboo-vi/bamboo-core — Bản port sang Rust của bamboo-core (trên crates.io), dùng trong fcitx5-lilypad.
+- ViFastKey [id:vifastkey] | macos,windows,linux | active (2026-11) | 6★ | lic:MIT OR Apache-2.0 | https://key.vifast.org | https://github.com/vifast-oss/ViFastKey — Lõi xử lý dấu thuần (đặc tả Python + port Rust), có C ABI, WASM và bộ test chuẩn.
 - libunikey [id:libunikey] | macos,windows,linux | inactive (2023-06) | 4★ | lic:LGPL-2.0-only | https://github.com/vn-input/libunikey — Thư viện C++ xử lý văn bản tiếng Việt, dựng trên ukengine của UniKey.
 - skey-engine [id:skey-engine] | macos,windows,linux | active (2026-10) | 3★ | lic:GPL-3.0 | https://github.com/collyn/skey-engine — Thư viện Rust không trạng thái (~700 dòng, 10 hàm C FFI), làm lõi cho SKey.

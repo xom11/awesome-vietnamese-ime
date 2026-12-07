@@ -17,7 +17,7 @@
       "ghi_chu": "Lõi Rust, tối ưu <10ms độ trễ, nhớ chế độ theo app; bản Linux hiện ở dạng beta.",
       "sao": 787,
       "giay_phep": "BSD-3-Clause",
-      "pushed_at": "2026-12-03T22:48:10Z",
+      "pushed_at": "2026-12-07T05:10:05Z",
       "archived": false,
       "loi_truy_cap": false
     },
@@ -55,7 +55,7 @@
       "ghi_chu": "Bộ gõ macOS 14+ viết SwiftUI, xử lý cục bộ, bắt phím CGEventTap, tự cập nhật Sparkle.",
       "sao": 176,
       "giay_phep": "AGPL-3.0",
-      "pushed_at": "2026-12-02T14:25:18Z",
+      "pushed_at": "2026-12-06T10:43:46Z",
       "archived": false,
       "loi_truy_cap": false
     },
@@ -71,7 +71,7 @@
         "hook"
       ],
       "ghi_chu": "Bộ gõ macOS viết Rust, tối giản, không có tính năng nào ngoài gõ tiếng Việt.",
-      "sao": 280,
+      "sao": 278,
       "giay_phep": "BSD-3-Clause",
       "pushed_at": "2026-09-23T16:52:08Z",
       "archived": false,
@@ -108,7 +108,7 @@
         "hook"
       ],
       "ghi_chu": "Bộ gõ macOS tối giản nhất, chỉ chạy được từ macOS 14 Sonoma trở lên.",
-      "sao": 18,
+      "sao": 17,
       "giay_phep": "GPL-3.0",
       "pushed_at": "2026-11-27T04:45:38Z",
       "archived": false,
@@ -126,9 +126,9 @@
         "hook"
       ],
       "ghi_chu": "Bộ gõ Windows nguồn mở, build có ký số qua SignPath, cập nhật rất đều.",
-      "sao": 182,
+      "sao": 181,
       "giay_phep": "GPL-3.0",
-      "pushed_at": "2026-12-02T14:52:59Z",
+      "pushed_at": "2026-12-05T07:08:22Z",
       "archived": false,
       "loi_truy_cap": false
     },
@@ -144,7 +144,7 @@
         "tsf"
       ],
       "ghi_chu": "Bộ gõ Windows nguồn mở có xác thực build (provenance), đã lưu trữ từ 2026-07.",
-      "sao": 53,
+      "sao": 51,
       "giay_phep": "GPL-3.0",
       "pushed_at": "2026-07-26T18:32:03Z",
       "archived": true,
@@ -202,7 +202,7 @@
         "ibus"
       ],
       "ghi_chu": "Bộ gõ IBus nhiều sao nhất Linux, nhưng tác giả tự nhận dự án đã đình trệ.",
-      "sao": 1515,
+      "sao": 1514,
       "giay_phep": "GPL-3.0",
       "pushed_at": "2026-07-03T00:30:06Z",
       "archived": false,
@@ -224,9 +224,9 @@
       ],
       "fork_tu": "vmk",
       "ghi_chu": "Fork từ VMK, gõ không để lại gạch chân preedit, hiện là bản Fcitx5 sống nhất.",
-      "sao": 577,
+      "sao": 582,
       "giay_phep": "GPL-3.0",
-      "pushed_at": "2026-12-03T16:37:39Z",
+      "pushed_at": "2026-12-05T16:21:32Z",
       "archived": false,
       "loi_truy_cap": false
     },
@@ -301,7 +301,7 @@
         "wayland"
       ],
       "ghi_chu": "Gõ Linux qua uinput trực tiếp, không qua khung IBus/Fcitx, còn thử nghiệm.",
-      "sao": 62,
+      "sao": 61,
       "giay_phep": "MIT",
       "pushed_at": "2026-11-09T03:42:53Z",
       "archived": false,
@@ -421,9 +421,9 @@
         "ibus"
       ],
       "ghi_chu": "Dùng chung một lõi cho mọi nền tảng, có cả bàn phím iOS/Android riêng.",
-      "sao": 59,
+      "sao": 61,
       "giay_phep": "MIT",
-      "pushed_at": "2026-12-01T17:25:05Z",
+      "pushed_at": "2026-12-07T07:42:29Z",
       "archived": false,
       "loi_truy_cap": false
     },
@@ -522,7 +522,7 @@
       "ghi_chu": "IME native (IMKit/Windows/Linux) không gạch chân, giữ từ tiếng Anh, có app mobile.",
       "sao": 109,
       "giay_phep": "MIT",
-      "pushed_at": "2026-12-04T04:41:43Z",
+      "pushed_at": "2026-12-05T03:30:11Z",
       "archived": false,
       "loi_truy_cap": false
     },
@@ -535,7 +535,7 @@
       ],
       "nhom": "bo_go",
       "ghi_chu": "Kiểu gõ dự đoán từ phụ âm đầu và dấu (bài IJCAI 2025); app PyQt5, đóng gói macOS.",
-      "sao": 104,
+      "sao": 103,
       "giay_phep": "Apache-2.0",
       "pushed_at": "2025-05-13T02:31:24Z",
       "archived": false,
@@ -704,7 +704,7 @@
       "ghi_chu": "Lõi C thuần cho IMKit, TSF và IBus/Fcitx5; có từ điển offline (khác GoTiengViet).",
       "sao": 13,
       "giay_phep": "MIT",
-      "pushed_at": "2026-11-28T08:05:26Z",
+      "pushed_at": "2026-12-06T16:03:49Z",
       "archived": false,
       "loi_truy_cap": false
     },
@@ -746,9 +746,9 @@
       ],
       "giay_phep_ghi_tay": "GPL-3.0-or-later",
       "ghi_chu": "Lõi Rust cho TSF, IMKit và IBus/Fcitx5; kèm dự đoán cụm từ, soát ngữ pháp offline.",
-      "sao": 11,
+      "sao": 12,
       "giay_phep": "GPL-3.0-or-later",
-      "pushed_at": "2026-12-04T10:12:03Z",
+      "pushed_at": "2026-12-07T12:45:16Z",
       "archived": false,
       "loi_truy_cap": false
     },
@@ -860,9 +860,9 @@
       ],
       "fork_tu": "fcitx5-lotus",
       "ghi_chu": "Fork từ fcitx5-lotus (cũ: LotusVibe), bỏ uinput server, có thêm bản IBus/Wayland.",
-      "sao": 104,
+      "sao": 108,
       "giay_phep": "GPL-3.0",
-      "pushed_at": "2026-12-04T10:13:05Z",
+      "pushed_at": "2026-12-07T12:28:33Z",
       "archived": false,
       "loi_truy_cap": false
     },
@@ -1054,7 +1054,7 @@
       "ghi_chu": "Dựng lại giao diện SwiftUI từ lõi OpenKey cho macOS 14–26, tự hồi phục event tap.",
       "sao": 50,
       "giay_phep": "GPL-3.0",
-      "pushed_at": "2026-11-15T14:18:28Z",
+      "pushed_at": "2026-12-07T03:56:34Z",
       "archived": false,
       "loi_truy_cap": false
     },
@@ -1090,9 +1090,9 @@
         "hook"
       ],
       "ghi_chu": "Viết thuần Swift cho macOS, gõ xen Việt–Anh, gạch chân soát lỗi và trợ lý câu AI.",
-      "sao": 7,
+      "sao": 8,
       "giay_phep": "GPL-3.0",
-      "pushed_at": "2026-11-30T04:57:41Z",
+      "pushed_at": "2026-12-07T05:47:52Z",
       "archived": false,
       "loi_truy_cap": false
     },
@@ -1204,9 +1204,9 @@
       ],
       "giay_phep_ghi_tay": "PolyForm-Noncommercial-1.0.0",
       "ghi_chu": "Viết Rust cho Windows, hỗ trợ gõ không dấu gợi ý AI cục bộ và chế độ game; alpha.",
-      "sao": 16,
+      "sao": 18,
       "giay_phep": "PolyForm-Noncommercial-1.0.0",
-      "pushed_at": "2026-12-04T10:10:17Z",
+      "pushed_at": "2026-12-07T11:59:36Z",
       "archived": false,
       "loi_truy_cap": false
     },
@@ -1342,7 +1342,7 @@
       "ghi_chu": "Bản port sang Rust của bamboo-core (trên crates.io), dùng trong fcitx5-lilypad.",
       "sao": 10,
       "giay_phep": "MIT",
-      "pushed_at": "2026-11-30T13:32:29Z",
+      "pushed_at": "2026-12-05T16:14:42Z",
       "archived": false,
       "loi_truy_cap": false
     },
@@ -1359,7 +1359,7 @@
       "nhom": "thu_vien",
       "giay_phep_ghi_tay": "MIT OR Apache-2.0",
       "ghi_chu": "Lõi xử lý dấu thuần (đặc tả Python + port Rust), có C ABI, WASM và bộ test chuẩn.",
-      "sao": 5,
+      "sao": 6,
       "giay_phep": "MIT OR Apache-2.0",
       "pushed_at": "2026-11-21T15:45:22Z",
       "archived": false,
