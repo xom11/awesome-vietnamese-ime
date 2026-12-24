@@ -919,6 +919,19 @@
       "ghi_chu": "IME TSF native cho Windows 10/11, gõ song ngữ Việt–Anh (giữ URL/code), gõ tắt động."
     },
     {
+      "id": "fcitx5-trongdong",
+      "ten": "Trống Đồng",
+      "repo": "EastmountLab/Fcitx5-TrongDong",
+      "nen_tang": [
+        "linux"
+      ],
+      "nhom": "bo_go",
+      "co_che": [
+        "fcitx5"
+      ],
+      "ghi_chu": "Addon Fcitx5 dùng BronzeCore, có Preedit, Surrounding và cấu hình theo ứng dụng."
+    },
+    {
       "id": "vi-rs",
       "ten": "vi-rs",
       "repo": "ZeroX-DG/vi-rs",
@@ -1026,6 +1039,17 @@
       ],
       "nhom": "thu_vien",
       "ghi_chu": "Thư viện Rust không trạng thái (~700 dòng, 10 hàm C FFI), làm lõi cho SKey."
+    },
+    {
+      "id": "bronzecore",
+      "ten": "BronzeCore",
+      "repo": "EastmountLab/BronzeCore",
+      "nen_tang": [
+        "linux"
+      ],
+      "nhom": "thu_vien",
+      "giay_phep_ghi_tay": "MIT OR Apache-2.0",
+      "ghi_chu": "Lõi gõ tiếng Việt C89 không cấp phát heap, hỗ trợ Telex, VNI, VIQR và WebAssembly."
     }
   ],
   "chon_nhanh": {
